@@ -79,23 +79,26 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
   <!-- 4. Antes y después -->
   <section class="section ba" aria-labelledby="ba-title">
     <div class="ba-copy">
-      <h2 id="ba-title" class="section-title">Del uso diario a como nuevos.</h2>
-      <p class="muted">Cada par se lava a mano y se fotografía al recibirlo y al entregarlo.</p>
+      <h2 id="ba-title" class="ba-title">Del uso diario a como nuevos.</h2>
+      <p class="ba-lede">
+        La tierra, las manchas y las agujetas grises no significan que un par ya no sirva. Desliza el control y mira lo
+        que hace un lavado.
+      </p>
       <dl class="stats">
-        <div><dt>Sábado</dt><dd>recogemos en tu puerta</dd></div>
-        <div><dt>Jueves</dt><dd>te los regresamos</dd></div>
-        <div><dt>1 par</dt><dd>gratis tu primer mes</dd></div>
+        <div><dt>A mano</dt><dd>Cada par</dd></div>
+        <div><dt>{mxn(plus.extra!)}</dt><dd>Por par en Plus</dd></div>
+        <div><dt>1 par</dt><dd>De cortesía</dd></div>
       </dl>
     </div>
     <div class="ba-compare" id="ba">
-      <img src="/despues.svg" alt="El mismo tenis después del lavado, blanco y limpio" class="ba-img" width="800" height="500" />
+      <img src="/despues.svg" alt="El mismo tenis después del lavado, blanco y limpio" class="ba-img" width="800" height="1000" />
       <div class="ba-before" id="ba-before">
-        <img src="/antes.svg" alt="Tenis antes del lavado, con manchas de tierra" class="ba-img" width="800" height="500" />
+        <img src="/antes.svg" alt="Tenis antes del lavado, con manchas de tierra" class="ba-img" width="800" height="1000" />
       </div>
       <span class="ba-label ba-label-l">Antes</span>
       <span class="ba-label ba-label-r">Después</span>
-      <span class="ba-handle" id="ba-handle" aria-hidden="true"></span>
-      <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Comparar antes y después" />
+      <span class="ba-handle" id="ba-handle" aria-hidden="true"><span class="ba-knob">&lsaquo; &rsaquo;</span></span>
+      <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Comparar antes y después del lavado" />
     </div>
   </section>
 

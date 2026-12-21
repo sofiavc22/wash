@@ -1390,3 +1390,107 @@ body {
   z-index: -1;
   background: rgba(0, 0, 0, 0.35);
 }
+
+/* ===== Antes y después (medidas de referencia Pair Society) ===== */
+.ba {
+  padding-inline: 1.25rem;
+}
+.ba-title {
+  font-size: clamp(2.4rem, 11vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  max-width: 12ch;
+}
+.ba-lede {
+  margin-top: 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 40ch;
+}
+.ba .stats {
+  margin: 2.25rem 0 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.ba .stats dt {
+  font-size: clamp(1.6rem, 7.5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.ba .stats dd {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.ba-compare {
+  border: 0;
+  border-radius: 28px;
+  aspect-ratio: 4 / 5;
+  background: var(--champagne);
+}
+.ba-img {
+  object-position: center;
+}
+.ba-label {
+  top: 1.25rem;
+  bottom: auto;
+  border: 0;
+  padding: 0.45rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.ba-label-l {
+  left: 1.25rem;
+  background: var(--navy);
+  color: var(--ivory);
+}
+.ba-label-r {
+  right: 1.25rem;
+  background: var(--ivory);
+  color: var(--navy);
+}
+.ba-handle {
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ivory);
+}
+.ba-handle::after {
+  content: none;
+}
+.ba-knob {
+  position: absolute;
+  top: 72%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--navy);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+@media (min-width: 861px) {
+  .ba {
+    padding-inline: var(--gutter);
+  }
+  .ba-compare {
+    aspect-ratio: 4 / 3;
+  }
+}
