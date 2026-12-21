@@ -1434,8 +1434,8 @@ body {
 .ba-compare {
   border: 0;
   border-radius: 28px;
-  aspect-ratio: 4 / 5;
-  background: var(--champagne);
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
 }
 .ba-img {
   object-position: center;
