@@ -1494,3 +1494,28 @@ body {
     aspect-ratio: 4 / 3;
   }
 }
+
+/* Barra fija en celular */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: var(--navy);
+  transform: translateY(110%);
+  transition: transform 0.25s ease;
+}
+.sticky-cta.is-visible {
+  transform: translateY(0);
+}
+.sticky-cta .btn-hero {
+  width: 100%;
+  min-height: 52px;
+}
+@media (min-width: 761px) {
+  .sticky-cta {
+    display: none;
+  }
+}

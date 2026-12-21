@@ -196,6 +196,11 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
     </div>
   </section>
 
+  <!-- Barra fija en celular -->
+  <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+    <a class="btn btn-hero" href="/agendar" tabindex="-1">Revisar mi CP <span aria-hidden="true">&rarr;</span></a>
+  </div>
+
   <!-- 9. Banner final -->
   <section class="banner" aria-labelledby="banner-title">
     <h2 id="banner-title">Bolsa. Lavado. Listo.</h2>
@@ -217,6 +222,21 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) reproducir();
   });
+
+  // Barra fija: aparece al salir del hero y se esconde al llegar al pie
+  const barra = document.getElementById('sticky-cta') as HTMLDivElement;
+  const heroEl = document.querySelector('.hero') as HTMLElement;
+  const pie = document.querySelector('.footer') as HTMLElement;
+  let heroVisible = true;
+  let pieVisible = false;
+  const pintarBarra = () => {
+    const mostrar = !heroVisible && !pieVisible;
+    barra.classList.toggle('is-visible', mostrar);
+    barra.setAttribute('aria-hidden', String(!mostrar));
+    barra.querySelector('a')!.tabIndex = mostrar ? 0 : -1;
+  };
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; pintarBarra(); }).observe(heroEl);
+  new IntersectionObserver(([e]) => { pieVisible = e.isIntersecting; pintarBarra(); }).observe(pie);
 
   const range = document.getElementById('ba-range') as HTMLInputElement;
   const before = document.getElementById('ba-before') as HTMLDivElement;
