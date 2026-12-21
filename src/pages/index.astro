@@ -47,7 +47,6 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
     <video class="hero-bg" id="hero-bg" autoplay muted loop playsinline preload="auto" poster="/hero-poster.jpg" aria-hidden="true">
       <source src="/hero.mp4" type="video/mp4" />
     </video>
-    <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-inner">
     <div class="hero-grid">
       <div class="hero-copy">
@@ -202,12 +201,19 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
 </Base>
 
 <script>
-  // Sin animaciones si la persona las tiene desactivadas: se queda la imagen fija.
+  // Video de fondo: forzar reproducción automática en celular.
+  // Si el navegador la bloquea (p. ej. modo de ahorro de batería), arranca al primer toque o scroll.
   const bg = document.getElementById('hero-bg') as HTMLVideoElement;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    bg.removeAttribute('autoplay');
-    bg.pause();
+  bg.muted = true;
+  bg.playsInline = true;
+  const reproducir = () => bg.play().catch(() => {});
+  reproducir();
+  for (const ev of ['touchstart', 'scroll', 'click']) {
+    window.addEventListener(ev, reproducir, { once: true, passive: true });
   }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) reproducir();
+  });
 
   const range = document.getElementById('ba-range') as HTMLInputElement;
   const before = document.getElementById('ba-before') as HTMLDivElement;

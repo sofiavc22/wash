@@ -1255,12 +1255,6 @@ select:disabled {
   object-fit: cover;
   z-index: -2;
 }
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(17, 34, 80, 0.35) 0%, rgba(17, 34, 80, 0.7) 55%, rgba(17, 34, 80, 0.85) 100%);
-}
 .hero-inner {
   max-width: var(--max);
   margin: 0 auto;
