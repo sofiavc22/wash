@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { cobertura } from '../data/cobertura';
+const principales = cobertura.filter((z) => z.tipo === 'principal');
+const cercanas = cobertura.filter((z) => z.tipo === 'cercana');
+---
+
+<Base title="Dónde recogemos | wa$h">
+  <section class="page page-wide">
+    <nav class="crumbs" aria-label="Ruta"><a href="/">wa$h</a> / Cobertura</nav>
+    <h1>Dónde recogemos</h1>
+    <p class="lede">Recogemos en {cobertura.length} códigos postales de Atizapán de Zaragoza, Cuautitlán Izcalli y Coacalco.</p>
+    <a class="btn" href="/agendar">Revisar mi CP</a>
+    <div class="coverage">
+      <div>
+        <h2 class="sub-title">Zonas principales</h2>
+        <ul class="zones">
+          {principales.map((z) => (<li><span class="zone-cp">{z.cp}</span><span>{z.fraccionamientos.join(', ')}</span></li>))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="sub-title">También llegamos a</h2>
+        <ul class="zones">
+          {cercanas.map((z) => (<li><span class="zone-cp">{z.cp}</span><span>{z.fraccionamientos.join(', ')}</span></li>))}
+        </ul>
+      </div>
+    </div>
+    <p class="muted">¿Tu código postal no aparece? Regístrate en la lista de espera desde <a href="/agendar">Revisar mi CP</a>.</p>
+  </section>
+</Base>

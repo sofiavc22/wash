@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { negocio, planes, mxn } from '../data/config';
+const basico = planes.find((p) => p.id === 'basico')!;
+const plus = planes.find((p) => p.id === 'plus')!;
+const suelto = planes.find((p) => p.id === 'suelto')!;
+---
+
+<Base title="Términos del servicio | wa$h">
+  <article class="page legal">
+    <nav class="crumbs" aria-label="Ruta"><a href="/">wa$h</a> / Términos</nav>
+    <h1>Términos del servicio</h1>
+    <p class="muted">Última actualización: [FECHA]. Al agendar o suscribirte aceptas estos términos.</p>
+
+    <h2>Planes y primer mes</h2>
+    <ul>
+      <li>{suelto.nombre}: {mxn(suelto.precio)} por par, sin membresía.</li>
+      <li>{basico.nombre}: {mxn(basico.precio)} al mes, {basico.pares} pares y {basico.recolecciones} recolección al mes.</li>
+      <li>{plus.nombre}: {mxn(plus.precio)} al mes, {plus.pares} pares y {plus.recolecciones} recolecciones al mes.</li>
+      <li>El primer mes de Básico o Plus incluye un par extra gratis en la primera recolección. Es uno por domicilio y solo aplica a lavado estándar.</li>
+    </ul>
+
+    <h2>Cobro y cancelación</h2>
+    <ul>
+      <li>Los cobros se hacen con tarjeta a través de Stripe. El primer mes se cobra al registrarte y la suscripción se renueva cada mes hasta que la canceles.</li>
+      <li>Puedes cancelar en cualquier momento escribiéndonos. No se reembolsa el mes en curso y terminamos los lavados que ya estén en proceso.</li>
+      <li>Si una renovación no se puede cobrar, no se agendan recolecciones hasta que la suscripción esté al corriente.</li>
+    </ul>
+
+    <h2>Pares y servicio</h2>
+    <ul>
+      <li>Los pares del mes que no uses se guardan un mes; después se pierden.</li>
+      <li>Par extra: {mxn(basico.extra!)} en {basico.nombre} y {mxn(plus.extra!)} en {plus.nombre}.</li>
+      <li>El lavado estándar es para tenis de piel, malla y lona. Gamuza, nobuk y otros materiales especiales se cotizan aparte y se lavan solo con tu aprobación.</li>
+    </ul>
+
+    <h2>Recolección y entrega</h2>
+    <ul>
+      <li>Recogemos los sábados durante todo el día y entregamos el jueves siguiente.</li>
+      <li>Puedes agendar o cambiar tu sábado hasta el jueves anterior a las 11:59 pm (hora de Ciudad de México).</li>
+      <li>Dejas tus tenis en una bolsa en tu puerta. Mientras la bolsa está en tu puerta, antes de la recolección o después de la entrega, la responsabilidad es tuya.</li>
+      <li>Fotografiamos cada par al recibirlo. Esas fotos son el registro de su estado.</li>
+    </ul>
+
+    <h2>Mensajes de WhatsApp</h2>
+    <p>Usamos el WhatsApp que registras para confirmar tu suscripción, pedirte tu ubicación el viernes, avisarte de la recolección y la entrega, y mandarte el link para agendar cada mes.</p>
+
+    <h2 id="garantia">Nuestra garantía</h2>
+    <ul>
+      <li><strong>Re-lavado.</strong> Si un par no quedó limpio, avísanos dentro de las {negocio.relavadoHoras} horas siguientes a la entrega y lo volvemos a lavar sin costo.</li>
+      <li><strong>Daños.</strong> Si dañamos un par mientras está con nosotros, lo reparamos o te pagamos hasta {mxn(negocio.topeDanos)} o su valor, lo que sea menor. El tope es por par.</li>
+      <li><strong>Cómo reclamar.</strong> Escríbenos dentro de las {negocio.relavadoHoras} horas siguientes a la entrega con fotos del par. Las comparamos con las fotos que tomamos al recibirlo.</li>
+      <li><strong>Exclusiones.</strong> Desgaste previo, arrugas, amarillamiento u oxidación por edad, suelas que ya venían despegándose, desteñido de materiales teñidos y materiales sin etiqueta o desconocidos.</li>
+      <li><strong>Primer lavado.</strong> Si tu primer lavado no te convence, te devolvemos tu dinero.</li>
+    </ul>
+
+    <h2>Contacto</h2>
+    <p>[NOMBRE O RAZÓN SOCIAL], [DOMICILIO]. Correo: <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a>.</p>
+  </article>
+</Base>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Listo | wa$h" nav={false}>
+  <section class="flow" aria-labelledby="gracias-title">
+    <div class="tag done">
+      <span class="tag-hole" aria-hidden="true"></span>
+      <h1 id="gracias-title">Tu recolección quedó agendada</h1>
+      <div id="detalle"></div>
+    </div>
+    <ol class="next">
+      <li>Te mandamos la confirmación por WhatsApp.</li>
+      <li>El viernes antes te pedimos tu dirección o ubicación y el acceso en la caseta.</li>
+      <li>El sábado deja tus tenis en una bolsa en tu puerta. Si es tu primera vez, cualquier bolsa con tu nombre sirve.</li>
+      <li>El jueves te los regresamos en tu puerta.</li>
+    </ol>
+    <p class="muted">Puedes cambiar tu sábado hasta el jueves anterior a las 11:59 pm con el link que te mandamos por WhatsApp.</p>
+    <p><a class="link" href="/">Volver al inicio</a></p>
+  </section>
+</Base>
+
+<script>
+  import { planPorId } from '../data/config';
+  import { esSabado, entregaDe, fechaLarga } from '../lib/fechas';
+
+  const q = new URLSearchParams(location.search);
+  const plan = planPorId(q.get('plan') || '');
+  const sabados = (q.get('s') || '').split(',').filter(esSabado);
+  const out = document.getElementById('detalle')!;
+  const p = (texto: string) => {
+    const el = document.createElement('p');
+    el.textContent = texto;
+    out.append(el);
+  };
+  if (plan) p(`Plan ${plan.nombre}${plan.periodo === 'mes' ? '. Tu primer mes incluye un par extra gratis.' : '.'}`);
+  for (const s of sabados) p(`Recogemos el ${fechaLarga(s)} y entregamos el ${fechaLarga(entregaDe(s))}.`);
+</script>

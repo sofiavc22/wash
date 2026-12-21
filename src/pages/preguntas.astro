@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { negocio } from '../data/config';
+import { faqs } from '../data/contenido';
+---
+
+<Base title="Preguntas frecuentes | wa$h">
+  <section class="page">
+    <nav class="crumbs" aria-label="Ruta"><a href="/">wa$h</a> / Preguntas frecuentes</nav>
+    <h1>Preguntas frecuentes</h1>
+    <p class="lede">Cómo funciona la recolección, el cobro y la garantía.</p>
+    <a class="btn" href="/agendar">Revisar mi CP</a>
+
+    <aside class="contact-box">
+      <h2>¿Tienes otra pregunta?</h2>
+      <p>Escríbenos a <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a>.</p>
+    </aside>
+
+    <h2 class="sub-title">Preguntas comunes</h2>
+    <div class="faq">
+      {faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </div>
+
+    <h2 class="sub-title">Sigue leyendo</h2>
+    <ul class="read-more">
+      <li><a href="/#precios">Precios</a></li>
+      <li><a href="/#proceso">Cómo funciona</a></li>
+      <li><a href="/cobertura">Dónde recogemos</a></li>
+      <li><a href="/terminos#garantia">Nuestra garantía</a></li>
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,64 @@
+// Textos compartidos entre páginas: garantías y preguntas frecuentes.
+import { negocio, mxn } from './config';
+
+export const garantias = [
+  {
+    titulo: 'Re-lavado gratis',
+    texto: `Si un par no quedó bien, avísanos en las ${negocio.relavadoHoras} horas siguientes a la entrega y lo volvemos a lavar.`,
+  },
+  {
+    titulo: 'Cobertura de daños',
+    texto: `Si dañamos un par, lo reparamos o te pagamos hasta ${mxn(negocio.topeDanos)} o su valor, lo que sea menor.`,
+  },
+  {
+    titulo: 'Primer lavado garantizado',
+    texto: 'Si tu primer lavado no te convence, te devolvemos tu dinero.',
+  },
+];
+
+export const faqs = [
+  {
+    q: '¿Qué tenis lavan?',
+    a: 'Tenis de uso diario en piel, malla y lona. El lavado cubre corte, entresuela, suela y agujetas.',
+  },
+  {
+    q: '¿Lavan gamuza u otros materiales especiales?',
+    a: 'Sí, pero se cotizan aparte. Gamuza, nobuk y materiales similares necesitan otro proceso; te mandamos el precio antes de lavarlos.',
+  },
+  {
+    q: '¿Qué pasa si se daña un par?',
+    a: `Fotografiamos cada par al recibirlo. Si el daño fue nuestro, lo reparamos o te pagamos hasta ${mxn(negocio.topeDanos)} o el valor del par, lo que sea menor. No cubre desgaste previo, arrugas, amarillamiento por edad, suelas que ya venían despegándose ni desteñido.`,
+  },
+  {
+    q: '¿Y si no me gusta cómo quedaron?',
+    a: `Avísanos dentro de las ${negocio.relavadoHoras} horas siguientes a la entrega y los volvemos a lavar sin costo. Si es tu primer lavado y no te convence, te devolvemos tu dinero.`,
+  },
+  {
+    q: '¿Cómo funciona la recolección?',
+    a: 'Recogemos los sábados durante todo el día. El viernes antes te pedimos por WhatsApp tu dirección o ubicación y el acceso en la caseta. El sábado dejas tus tenis en una bolsa en tu puerta.',
+  },
+  {
+    q: '¿Cuánto tardan?',
+    a: 'Recogemos el sábado y te los regresamos el jueves siguiente en tu puerta.',
+  },
+  {
+    q: '¿Cómo funciona el par gratis?',
+    a: 'Al suscribirte a Básico o Plus, tu primera recolección incluye un par extra sin costo. Es uno por domicilio y no aplica a materiales especiales.',
+  },
+  {
+    q: '¿Cómo se cobra?',
+    a: 'Con tarjeta en Stripe. Pagas tu primer mes al registrarte y después se cobra cada mes en la misma fecha. Los pares que no uses se guardan un mes. El plan Suelto se paga por par al agendar.',
+  },
+  {
+    q: '¿Cómo cancelo?',
+    a: 'Escríbenos y cancelamos tu suscripción. No se reembolsa el mes en curso y terminamos los lavados que ya tengamos.',
+  },
+  {
+    q: '¿Dónde recogen?',
+    a: 'En Atizapán de Zaragoza, Cuautitlán Izcalli y Coacalco. Revisa tu código postal para confirmar.',
+  },
+  {
+    q: '¿Tengo que estar en casa?',
+    a: 'No. Dejas la bolsa en tu puerta el sábado y el jueves te la regresamos ahí mismo, con foto por WhatsApp en los dos momentos.',
+  },
+];

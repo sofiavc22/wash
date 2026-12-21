@@ -1,0 +1,294 @@
+---
+import Base from '../layouts/Base.astro';
+import { planes, mxn } from '../data/config';
+---
+
+<Base title="Agenda tu recolección | wa$h" nav={false}>
+  <section class="flow" aria-labelledby="agendar-title">
+    <h1 id="agendar-title">Revisa tu CP y elige tu plan</h1>
+    <p class="lede">Recogemos el sábado en tu puerta y te los regresamos el jueves. Puedes cambiar tu sábado hasta el jueves anterior a las 11:59 pm.</p>
+
+    <form id="agenda" class="flow-form" novalidate>
+
+      <div class="block">
+        <label class="block-title" for="f-cp">Código postal</label>
+        <input id="f-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" required />
+        <p class="cp-result" id="cp-msg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="espera" class="block espera" hidden>
+        <p>Déjanos tus datos y te avisamos cuando lleguemos a tu zona.</p>
+        <div class="field">
+          <label for="e-nombre">Nombre</label>
+          <input id="e-nombre" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="e-whatsapp">WhatsApp (10 dígitos)</label>
+          <input id="e-whatsapp" inputmode="tel" autocomplete="tel-national" maxlength="10" />
+        </div>
+        <p class="form-error" id="e-error" role="alert"></p>
+        <button class="btn" type="button" id="e-enviar">Unirme a la lista de espera</button>
+      </div>
+
+      <div id="resto">
+        <fieldset class="block">
+        <legend>Plan</legend>
+        <div class="plan-pick">
+          {
+            planes.map((p) => (
+              <label class="pick">
+                <input type="radio" name="plan" value={p.id} />
+                <span class="pick-name">{p.nombre}</span>
+                <span class="pick-price">
+                  {mxn(p.precio)}/{p.periodo}
+                </span>
+                <span class="pick-note">
+                  {p.periodo === 'mes'
+                    ? `${p.pares} pares, ${p.recolecciones} ${p.recolecciones === 1 ? 'recolección' : 'recolecciones'} al mes`
+                    : 'Por par, sin membresía'}
+                </span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+        <fieldset class="block">
+          <legend>Tus datos</legend>
+          <div class="field">
+            <label for="f-nombre">Nombre</label>
+            <input id="f-nombre" name="nombre" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="f-whatsapp">WhatsApp (10 dígitos)</label>
+            <input id="f-whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel-national" maxlength="10" required />
+            <p class="hint">Aquí te confirmamos y el viernes te pedimos tu ubicación.</p>
+          </div>
+          <div class="field">
+            <label for="f-correo">Correo</label>
+            <input id="f-correo" name="correo" type="email" autocomplete="email" required />
+          </div>
+          <div class="field" id="pares-field" hidden>
+            <label for="f-pares">¿Cuántos pares?</label>
+            <select id="f-pares" name="pares">
+              {Array.from({ length: 10 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend id="sab-legend">Sábado de recolección</legend>
+          <p class="hint" id="sab-hint">Recogemos durante todo el sábado.</p>
+          <div class="dates" id="sabados"></div>
+        </fieldset>
+
+        <div class="block summary" id="resumen" aria-live="polite"></div>
+
+        <p class="form-error" id="f-error" role="alert"></p>
+        <button class="btn btn-wide" type="submit" id="f-pagar">Pagar con Stripe</button>
+        <p class="hint center">Pago seguro con tarjeta en Stripe.</p>
+      </div>
+    </form>
+  </section>
+</Base>
+
+<script>
+  import { planes, mxn } from '../data/config';
+  import { cpsCubiertos } from '../data/cobertura';
+  import { sabadosDisponibles, entregaDe, fechaLarga } from '../lib/fechas';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $('agenda') as HTMLFormElement;
+  const cp = $<HTMLInputElement>('f-cp');
+  const cpMsg = $('cp-msg');
+  const espera = $('espera');
+  const resto = $('resto');
+  const paresField = $('pares-field');
+  const pares = $<HTMLSelectElement>('f-pares');
+  const sabBox = $('sabados');
+  const sabLegend = $('sab-legend');
+  const sabHint = $('sab-hint');
+  const resumen = $('resumen');
+  const fError = $('f-error');
+  const pagar = $<HTMLButtonElement>('f-pagar');
+
+  const params = new URLSearchParams(location.search);
+  const disponibles = sabadosDisponibles(6);
+
+  const planActual = () => planes.find((p) => p.id === (form.elements.namedItem('plan') as RadioNodeList).value);
+  const elegidos = () => [...sabBox.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value).sort();
+
+  function pintarSabados() {
+    const plan = planActual();
+    const multiple = (plan?.recolecciones || 1) > 1;
+    const previos = elegidos();
+    sabLegend.textContent = multiple ? 'Tus dos sábados de recolección' : 'Sábado de recolección';
+    sabHint.textContent = multiple
+      ? 'Elige dos sábados distintos. Recogemos durante todo el día.'
+      : 'Recogemos durante todo el sábado.';
+    sabBox.innerHTML = '';
+    for (const s of disponibles) {
+      const label = document.createElement('label');
+      label.className = 'date';
+      const input = document.createElement('input');
+      input.type = multiple ? 'checkbox' : 'radio';
+      input.name = 'sabado';
+      input.value = s;
+      input.checked = previos.includes(s);
+      const t = document.createElement('span');
+      t.className = 'date-main';
+      t.textContent = cap(fechaLarga(s));
+      const d = document.createElement('span');
+      d.className = 'date-sub';
+      d.textContent = `Entrega: ${fechaLarga(entregaDe(s))}`;
+      label.append(input, t, d);
+      sabBox.append(label);
+    }
+    limitar();
+  }
+
+  function limitar() {
+    const plan = planActual();
+    const max = plan?.recolecciones || 1;
+    const boxes = [...sabBox.querySelectorAll<HTMLInputElement>('input')];
+    if (max > 1) {
+      // Si quedaron más de dos marcados (al cambiar de plan), conserva los dos primeros.
+      boxes.filter((b) => b.checked).slice(max).forEach((b) => (b.checked = false));
+      const llenos = boxes.filter((b) => b.checked).length >= max;
+      boxes.forEach((b) => (b.disabled = llenos && !b.checked));
+    } else {
+      const marcados = boxes.filter((b) => b.checked);
+      marcados.slice(1).forEach((b) => (b.checked = false));
+      boxes.forEach((b) => (b.disabled = false));
+    }
+  }
+
+  function pintarResumen() {
+    const plan = planActual();
+    if (!plan) {
+      resumen.innerHTML = '<p class="muted">Elige un plan para ver tu resumen.</p>';
+      return;
+    }
+    const n = plan.id === 'suelto' ? Number(pares.value) : 1;
+    const total = plan.precio * n;
+    const sabs = elegidos();
+    const lineas = [
+      `<p><strong>${plan.nombre}</strong>: ${plan.id === 'suelto' ? `${n} ${n === 1 ? 'par' : 'pares'}` : `${plan.pares} pares al mes`}</p>`,
+    ];
+    if (plan.periodo === 'mes') lineas.push('<p>Tu primer mes incluye un par extra gratis.</p>');
+    for (const s of sabs) lineas.push(`<p>Recolección: ${fechaLarga(s)}. Entrega: ${fechaLarga(entregaDe(s))}.</p>`);
+    lineas.push(`<p class="total">Total hoy: ${mxn(total)}${plan.periodo === 'mes' ? ', y después cada mes' : ''}</p>`);
+    resumen.innerHTML = lineas.join('');
+    pagar.textContent = `Pagar ${mxn(total)} con Stripe`;
+  }
+
+  function revisarCp() {
+    const v = cp.value.trim();
+    cpMsg.className = 'cp-result';
+    if (!/^\d{5}$/.test(v)) {
+      cpMsg.textContent = '';
+      espera.hidden = true;
+      resto.hidden = false;
+      return;
+    }
+    if (cpsCubiertos.includes(v)) {
+      cpMsg.textContent = '¡Sí tenemos cobertura!';
+      cpMsg.classList.add('is-ok');
+      espera.hidden = true;
+      resto.hidden = false;
+    } else {
+      cpMsg.textContent = 'Todavía no llegamos a tu zona.';
+      cpMsg.classList.add('is-bad');
+      espera.hidden = false;
+      resto.hidden = true;
+    }
+  }
+
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  form.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'plan') {
+      paresField.hidden = t.value !== 'suelto';
+      pintarSabados();
+    }
+    if (t.name === 'sabado') limitar();
+    fError.textContent = '';
+    pintarResumen();
+  });
+  cp.addEventListener('input', revisarCp);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const plan = planActual();
+    const datos = {
+      plan: plan?.id,
+      cp: cp.value.trim(),
+      nombre: $<HTMLInputElement>('f-nombre').value.trim(),
+      whatsapp: $<HTMLInputElement>('f-whatsapp').value.replace(/\D/g, ''),
+      correo: $<HTMLInputElement>('f-correo').value.trim(),
+      pares: pares.value,
+      sabados: elegidos(),
+    };
+    const falta: string[] = [];
+    if (!plan) falta.push('un plan');
+    if (!cpsCubiertos.includes(datos.cp)) falta.push('un código postal con cobertura');
+    if (!datos.nombre) falta.push('tu nombre');
+    if (datos.whatsapp.length !== 10) falta.push('tu WhatsApp de 10 dígitos');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) falta.push('tu correo');
+    if (plan && datos.sabados.length !== plan.recolecciones) falta.push(plan.recolecciones > 1 ? 'tus dos sábados' : 'tu sábado');
+    if (falta.length) {
+      fError.textContent = `Falta ${falta.join(', ')}.`;
+      return;
+    }
+    fError.textContent = '';
+    pagar.disabled = true;
+    pagar.textContent = 'Abriendo Stripe…';
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos),
+      });
+      const r = await res.json();
+      if (!res.ok || !r.url) throw new Error(r.error || 'No pudimos abrir el pago.');
+      location.href = r.url;
+    } catch (err) {
+      fError.textContent = (err as Error).message;
+      pagar.disabled = false;
+      pintarResumen();
+    }
+  });
+
+  $('e-enviar').addEventListener('click', async () => {
+    const eErr = $('e-error');
+    const nombre = $<HTMLInputElement>('e-nombre').value.trim();
+    const whatsapp = $<HTMLInputElement>('e-whatsapp').value.replace(/\D/g, '');
+    if (!nombre || whatsapp.length !== 10) {
+      eErr.textContent = 'Escribe tu nombre y tu WhatsApp de 10 dígitos.';
+      return;
+    }
+    eErr.textContent = '';
+    const res = await fetch('/api/espera', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre, whatsapp, cp: cp.value.trim() }),
+    }).catch(() => null);
+    if (res?.ok) {
+      espera.innerHTML = '<p class="cp-result is-ok">Listo. Te avisamos por WhatsApp cuando lleguemos a tu zona.</p>';
+    } else {
+      eErr.textContent = 'No pudimos guardar tus datos. Intenta de nuevo.';
+    }
+  });
+
+  // Estado inicial desde la URL (?plan=basico o ?cp=52938)
+  const planInicial = params.get('plan') || 'basico';
+  const radio = form.querySelector<HTMLInputElement>(`input[name="plan"][value="${planInicial}"]`);
+  if (radio) radio.checked = true;
+  paresField.hidden = planInicial !== 'suelto';
+  if (params.get('cp')) {
+    cp.value = params.get('cp')!.replace(/\D/g, '').slice(0, 5);
+    revisarCp();
+  }
+  pintarSabados();
+  pintarResumen();
+</script>

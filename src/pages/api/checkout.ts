@@ -1,0 +1,59 @@
+// Crea la sesión de pago en Stripe con el plan, el CP y los sábados elegidos.
+import type { APIRoute } from 'astro';
+import Stripe from 'stripe';
+import { cpsCubiertos } from '../../data/cobertura';
+import { planPorId } from '../../data/config';
+import { abierto } from '../../lib/fechas';
+import { env, json, precioStripe } from '../../lib/env';
+
+export const prerender = false;
+
+export const POST: APIRoute = async ({ request }) => {
+  let body: any;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: 'Datos inválidos.' }, 400);
+  }
+
+  const plan = planPorId(String(body.plan || ''));
+  const cp = String(body.cp || '').trim();
+  const nombre = String(body.nombre || '').trim().slice(0, 80);
+  const whatsapp = String(body.whatsapp || '').replace(/\D/g, '');
+  const correo = String(body.correo || '').trim();
+  const sabados: string[] = Array.isArray(body.sabados) ? body.sabados.map(String) : [];
+  const pares = plan?.id === 'suelto' ? Math.min(Math.max(parseInt(body.pares, 10) || 1, 1), 10) : 1;
+
+  if (!plan) return json({ error: 'Elige un plan.' }, 400);
+  if (!cpsCubiertos.includes(cp)) return json({ error: 'Todavía no tenemos cobertura en ese código postal.' }, 400);
+  if (!nombre) return json({ error: 'Escribe tu nombre.' }, 400);
+  if (whatsapp.length !== 10) return json({ error: 'Tu WhatsApp debe tener 10 dígitos.' }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return json({ error: 'Revisa tu correo.' }, 400);
+  if (sabados.length !== plan.recolecciones || new Set(sabados).size !== sabados.length) {
+    return json({ error: plan.recolecciones === 2 ? 'Elige dos sábados distintos.' : 'Elige tu sábado.' }, 400);
+  }
+  if (!sabados.every((s) => abierto(s))) {
+    return json({ error: 'Uno de los sábados ya cerró. La fecha límite es el jueves a las 11:59 pm.' }, 400);
+  }
+
+  const price = precioStripe[plan.id];
+  if (!env.STRIPE_SECRET_KEY || !price) return json({ error: 'El pago no está configurado todavía.' }, 500);
+
+  const stripe = new Stripe(env.STRIPE_SECRET_KEY);
+  sabados.sort();
+  const metadata = { plan: plan.id, cp, nombre, whatsapp, sabados: sabados.join(','), pares: String(pares) };
+  const esSuscripcion = plan.periodo === 'mes';
+
+  const session = await stripe.checkout.sessions.create({
+    mode: esSuscripcion ? 'subscription' : 'payment',
+    line_items: [{ price, quantity: pares }],
+    customer_email: correo,
+    locale: 'es-419',
+    metadata,
+    ...(esSuscripcion ? { subscription_data: { metadata } } : { customer_creation: 'always' as const }),
+    success_url: `${env.SITE_URL}/gracias?plan=${plan.id}&s=${sabados.join(',')}`,
+    cancel_url: `${env.SITE_URL}/agendar?plan=${plan.id}`,
+  });
+
+  return json({ url: session.url });
+};

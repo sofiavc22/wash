@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { negocio } from '../data/config';
+---
+
+<Base title="Aviso de privacidad | wa$h">
+  <article class="page legal">
+    <nav class="crumbs" aria-label="Ruta"><a href="/">wa$h</a> / Aviso de privacidad</nav>
+    <h1>Aviso de privacidad</h1>
+    <p class="muted">Última actualización: [FECHA].</p>
+
+    <h2>Responsable</h2>
+    <p>[NOMBRE O RAZÓN SOCIAL], con domicilio en [DOMICILIO], es responsable del tratamiento de tus datos personales.</p>
+
+    <h2>Datos que recabamos</h2>
+    <p>Nombre, número de WhatsApp, correo electrónico, código postal, dirección o ubicación de recolección y fotos de los pares que nos entregas. Los datos de tu tarjeta los recibe y procesa Stripe; nosotros no los guardamos.</p>
+
+    <h2>Para qué los usamos</h2>
+    <ul>
+      <li>Agendar, recoger, lavar y entregar tus tenis.</li>
+      <li>Cobrar tu plan y administrar tu suscripción.</li>
+      <li>Avisarte por WhatsApp de tu recolección, entrega y renovación.</li>
+      <li>Atender reclamos de la garantía.</li>
+    </ul>
+
+    <h2>Con quién los compartimos</h2>
+    <p>Con Stripe, para procesar pagos, y con los proveedores que usamos para operar el servicio (almacenamiento de datos y mensajería). No vendemos tus datos.</p>
+
+    <h2>Tus derechos</h2>
+    <p>Puedes pedir acceso, rectificación, cancelación u oposición al uso de tus datos (derechos ARCO), o revocar tu consentimiento, escribiendo a <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a>.</p>
+
+    <h2>Cambios</h2>
+    <p>Cualquier cambio a este aviso se publicará en esta página.</p>
+  </article>
+</Base>

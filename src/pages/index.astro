@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import { planes, mxn } from '../data/config';
+import { garantias } from '../data/contenido';
+
+const basico = planes.find((p) => p.id === 'basico')!;
+const plus = planes.find((p) => p.id === 'plus')!;
+
+const incluye = [
+  { t: 'Corte', d: 'Piel, malla y lona cepillados a mano.' },
+  { t: 'Entresuela', d: 'Quitamos rayones y amarillo hasta donde el material lo permite.' },
+  { t: 'Suela', d: 'Fuera la mugre del día a día en la huella.' },
+  { t: 'Agujetas', d: 'Se quitan, se lavan aparte y se vuelven a poner.' },
+];
+
+const tarjetas = [
+  {
+    plan: planes.find((p) => p.id === 'suelto')!,
+    etiqueta: '',
+    incluye: ['Lavado estándar por par', 'Recolección el sábado, entrega el jueves', 'Sin membresía'],
+    porPar: 'Pagas cada par al agendar',
+    cta: 'Agendar recolección',
+  },
+  {
+    plan: basico,
+    etiqueta: 'Más flexible',
+    incluye: ['3 pares al mes', '1 recolección al mes', 'Par extra gratis el primer mes'],
+    porPar: `${mxn(Math.round(basico.precio / basico.pares))} por par`,
+    cta: 'Empezar con par gratis',
+  },
+  {
+    plan: plus,
+    etiqueta: 'Mejor precio por par',
+    incluye: ['5 pares al mes', '2 recolecciones al mes', 'Par extra gratis el primer mes'],
+    porPar: `${mxn(Math.round(plus.precio / plus.pares))} por par`,
+    cta: 'Empezar con par gratis',
+  },
+];
+
+const banda1 = ['Tenis sucios', 'Tenis limpios', 'Sábado recogemos', 'Jueves entregamos'];
+const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'Valle Escondido', 'Lago Esmeralda'];
+---
+
+<Base title="wa$h | Lavado de tenis a domicilio en Zona Esmeralda y Bosques del Lago" overlay>
+  <!-- 1. Hero -->
+  <section class="hero hero-video" aria-labelledby="hero-title">
+    <video class="hero-bg" id="hero-bg" autoplay muted loop playsinline preload="auto" poster="/hero-poster.jpg" aria-hidden="true">
+      <source src="/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-inner">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-zones">Atizapán, Cuautitlán Izcalli y Coacalco</p>
+        <h1 id="hero-title">Tenis limpios sin salir de tu casa.</h1>
+        <p class="lede">
+          Recogemos en tu puerta, los lavamos a mano y te los regresamos limpios. Planes desde{' '}
+          {mxn(basico.precio)} al mes, y tu primer mes trae un par extra gratis.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-hero" href="/agendar">Revisar mi CP <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-hero btn-outline" href="#precios">Ver planes</a>
+        </div>
+      </div>
+
+    </div>
+    </div>
+  </section>
+
+  <!-- 3. Marquesina -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-row">
+      <div class="marquee-track">{[0, 1].map(() => banda1.map((w) => <span>{w}</span>))}</div>
+    </div>
+    <div class="marquee-row marquee-alt">
+      <div class="marquee-track reverse">{[0, 1].map(() => banda2.map((w) => <span>{w}</span>))}</div>
+    </div>
+  </div>
+
+  <!-- 4. Antes y después -->
+  <section class="section ba" aria-labelledby="ba-title">
+    <div class="ba-copy">
+      <h2 id="ba-title" class="section-title">Del uso diario a como nuevos.</h2>
+      <p class="muted">Cada par se lava a mano y se fotografía al recibirlo y al entregarlo.</p>
+      <dl class="stats">
+        <div><dt>Sábado</dt><dd>recogemos en tu puerta</dd></div>
+        <div><dt>Jueves</dt><dd>te los regresamos</dd></div>
+        <div><dt>1 par</dt><dd>gratis tu primer mes</dd></div>
+      </dl>
+    </div>
+    <div class="ba-compare" id="ba">
+      <img src="/despues.svg" alt="El mismo tenis después del lavado, blanco y limpio" class="ba-img" width="800" height="500" />
+      <div class="ba-before" id="ba-before">
+        <img src="/antes.svg" alt="Tenis antes del lavado, con manchas de tierra" class="ba-img" width="800" height="500" />
+      </div>
+      <span class="ba-label ba-label-l">Antes</span>
+      <span class="ba-label ba-label-r">Después</span>
+      <span class="ba-handle" id="ba-handle" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Comparar antes y después" />
+    </div>
+  </section>
+
+  <!-- 5. Cómo funciona -->
+  <section class="section" id="proceso" aria-labelledby="pasos-title">
+    <h2 id="pasos-title" class="section-title">Tres pasos y tú no lavas nada.</h2>
+    <ol class="steps steps-3">
+      <li>
+        <h3>Agenda y paga</h3>
+        <p>Revisa tu CP, elige plan y sábado, y paga en línea. El viernes te pedimos tu ubicación por WhatsApp.</p>
+      </li>
+      <li>
+        <h3>Deja la bolsa en tu puerta</h3>
+        <p>El sábado la recogemos, aunque no estés. Fotografiamos cada par al recibirlo y los lavamos a mano.</p>
+      </li>
+      <li>
+        <h3>Recíbelos el jueves</h3>
+        <p>Te los dejamos limpios en tu puerta y te avisamos con una foto.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 6. Qué incluye -->
+  <section class="section split" id="incluye" aria-labelledby="incluye-title">
+    <div>
+      <h2 id="incluye-title" class="section-title">Limpios hasta las agujetas.</h2>
+      <p class="muted">Para tenis de uso diario en piel, malla y lona.</p>
+    </div>
+    <div>
+      <dl class="includes">
+        {incluye.map((i) => (<div><dt>{i.t}</dt><dd>{i.d}</dd></div>))}
+      </dl>
+      <p class="note">Gamuza, nobuk y otros materiales especiales se cotizan aparte antes de lavarlos.</p>
+    </div>
+  </section>
+
+  <!-- 7. Precios -->
+  <section class="section" id="precios" aria-labelledby="precios-title">
+    <h2 id="precios-title" class="section-title">Elige tu plan.</h2>
+    <div class="plans">
+      {
+        tarjetas.map(({ plan: p, etiqueta, incluye, porPar, cta }) => (
+          <article class:list={['tag', 'plan', `plan-${p.id}`]}>
+            <span class="tag-hole" aria-hidden="true" />
+            <p class="plan-ticket">{etiqueta || 'Sin membresía'}</p>
+            <h3>{p.nombre}</h3>
+            <p class="price">
+              {mxn(p.precio)}
+              <span>/{p.periodo}</span>
+            </p>
+            <ul class="plan-list">{incluye.map((i) => <li>{i}</li>)}</ul>
+            <p class="plan-extra">{porPar}</p>
+            <a class="btn" href={`/agendar?plan=${p.id}`}>{cta}</a>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="below-plans">
+      <div>
+        <h3 class="sub-title">Nuestra garantía</h3>
+        <ul class="guarantee-mini">
+          {garantias.map((g) => (<li><strong>{g.titulo}</strong><span>{g.texto}</span></li>))}
+        </ul>
+        <a class="link" href="/terminos#garantia">Lee la garantía</a>
+      </div>
+      <div>
+        <h3 class="sub-title">Para suscriptores</h3>
+        <ul class="extras">
+          <li><span class="extra-name">Par extra en Básico</span><span class="extra-price">{mxn(basico.extra!)}</span></li>
+          <li><span class="extra-name">Par extra en Plus</span><span class="extra-price">{mxn(plus.extra!)}</span></li>
+          <li><span class="extra-name">Materiales especiales</span><span class="extra-price">Cotización</span></li>
+        </ul>
+        <p class="muted small">Los pares extra se suman a cualquier recolección del mes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Primer mes -->
+  <section class="section first" aria-labelledby="first-title">
+    <div>
+      <h2 id="first-title" class="section-title">Tu primer mes trae un par extra gratis.</h2>
+      <a class="btn" href="/agendar?plan=basico">Obtén tu par gratis</a>
+    </div>
+    <div>
+      <ol class="first-steps">
+        <li><strong>Elige Básico o Plus.</strong> Pagas tu primer mes al registrarte.</li>
+        <li><strong>Recibe tu par extra.</strong> Va en tu primera recolección, sin costo.</li>
+        <li><strong>Quédate o cancela.</strong> Si sigues, se cobra cada mes; si no, cancelas cuando quieras.</li>
+      </ol>
+      <p class="fine">
+        Un par gratis por domicilio, solo en lavado estándar. La suscripción se renueva cada mes hasta que la canceles; no se
+        reembolsa el mes en curso. Si tu primer lavado no te convence, te devolvemos tu dinero.
+      </p>
+    </div>
+  </section>
+
+  <!-- 9. Banner final -->
+  <section class="banner" aria-labelledby="banner-title">
+    <h2 id="banner-title">Bolsa. Lavado. Listo.</h2>
+    <a class="btn" href="/agendar">Agendar mi recolección</a>
+  </section>
+</Base>
+
+<script>
+  // Sin animaciones si la persona las tiene desactivadas: se queda la imagen fija.
+  const bg = document.getElementById('hero-bg') as HTMLVideoElement;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    bg.removeAttribute('autoplay');
+    bg.pause();
+  }
+
+  const range = document.getElementById('ba-range') as HTMLInputElement;
+  const before = document.getElementById('ba-before') as HTMLDivElement;
+  const handle = document.getElementById('ba-handle') as HTMLSpanElement;
+  const set = () => {
+    before.style.clipPath = `inset(0 ${100 - Number(range.value)}% 0 0)`;
+    handle.style.left = `${range.value}%`;
+  };
+  range.addEventListener('input', set);
+  set();
+</script>

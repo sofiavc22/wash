@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Agenda tu recolección del mes | wa$h" nav={false}>
+  <section class="flow" aria-labelledby="prog-title">
+    <h1 id="prog-title">Agenda tu recolección del mes</h1>
+    <p class="lede" id="intro">Cargando…</p>
+    <form id="prog" class="flow-form" hidden novalidate>
+      <fieldset class="block">
+        <legend id="leyenda">Elige tu sábado</legend>
+        <p class="hint">Recogemos durante todo el sábado y entregamos el jueves siguiente. Puedes cambiarlo hasta el jueves anterior a las 11:59 pm.</p>
+        <div class="dates" id="sabados"></div>
+      </fieldset>
+      <p class="form-error" id="error" role="alert"></p>
+      <button class="btn btn-wide" type="submit" id="guardar">Guardar mi fecha</button>
+    </form>
+    <p class="cp-result is-ok" id="ok" role="status" aria-live="polite"></p>
+  </section>
+</Base>
+
+<script>
+  import { entregaDe, fechaLarga } from '../lib/fechas';
+
+  const t = new URLSearchParams(location.search).get('t') || '';
+  const intro = document.getElementById('intro')!;
+  const form = document.getElementById('prog') as HTMLFormElement;
+  const box = document.getElementById('sabados')!;
+  const err = document.getElementById('error')!;
+  const ok = document.getElementById('ok')!;
+  const leyenda = document.getElementById('leyenda')!;
+  const guardar = document.getElementById('guardar') as HTMLButtonElement;
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  let n = 1;
+
+  const elegidos = () => [...box.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value).sort();
+  function limitar() {
+    const boxes = [...box.querySelectorAll<HTMLInputElement>('input')];
+    if (n > 1) {
+      const llenos = boxes.filter((b) => b.checked).length >= n;
+      boxes.forEach((b) => (b.disabled = llenos && !b.checked));
+    }
+  }
+
+  async function iniciar() {
+    const res = await fetch(`/api/programar?t=${encodeURIComponent(t)}`).catch(() => null);
+    const d = res ? await res.json() : { error: 'No pudimos cargar tu link.' };
+    if (!res?.ok) {
+      intro.textContent = d.error || 'Este link no es válido.';
+      return;
+    }
+    n = d.n;
+    const nombre = d.nombre ? `${d.nombre}, ` : '';
+    if (!d.editable) {
+      intro.textContent = `${nombre}tu recolección ya está confirmada para el ${d.actuales.map(fechaLarga).join(' y el ')}. La fecha límite para cambiarla ya pasó.`;
+      return;
+    }
+    intro.textContent = d.actuales.length
+      ? `${nombre}tu plan ${d.plan} está agendado para el ${d.actuales.map(fechaLarga).join(' y el ')}. Si quieres, cámbialo aquí.`
+      : `${nombre}elige ${n > 1 ? 'tus dos sábados' : 'tu sábado'} de recolección de este mes.`;
+    leyenda.textContent = n > 1 ? 'Elige dos sábados distintos' : 'Elige tu sábado';
+    for (const s of d.disponibles as string[]) {
+      const label = document.createElement('label');
+      label.className = 'date';
+      const input = document.createElement('input');
+      input.type = n > 1 ? 'checkbox' : 'radio';
+      input.name = 'sabado';
+      input.value = s;
+      input.checked = d.actuales.includes(s);
+      const a = document.createElement('span');
+      a.className = 'date-main';
+      a.textContent = cap(fechaLarga(s));
+      const b = document.createElement('span');
+      b.className = 'date-sub';
+      b.textContent = `Entrega: ${fechaLarga(entregaDe(s))}`;
+      label.append(input, a, b);
+      box.append(label);
+    }
+    limitar();
+    form.hidden = false;
+  }
+
+  box.addEventListener('change', limitar);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const sabados = elegidos();
+    if (sabados.length !== n) {
+      err.textContent = n > 1 ? 'Elige dos sábados.' : 'Elige un sábado.';
+      return;
+    }
+    err.textContent = '';
+    guardar.disabled = true;
+    const res = await fetch('/api/programar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ t, sabados }),
+    }).catch(() => null);
+    const d = res ? await res.json() : { error: 'No pudimos guardar tu fecha.' };
+    guardar.disabled = false;
+    if (!res?.ok) {
+      err.textContent = d.error || 'No pudimos guardar tu fecha.';
+      return;
+    }
+    ok.textContent = `Listo. Recogemos el ${sabados.map(fechaLarga).join(' y el ')}, y entregamos el ${sabados.map((s) => fechaLarga(entregaDe(s))).join(' y el ')}.`;
+  });
+
+  iniciar();
+</script>
