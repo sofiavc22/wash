@@ -128,7 +128,7 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
 
   <!-- Misión con video -->
   <section class="mision" aria-labelledby="mision-title">
-    <video class="mision-bg" autoplay muted loop playsinline preload="metadata" poster="/mision-poster.jpg" aria-hidden="true" data-autoplay>
+    <video class="mision-bg" autoplay muted loop playsinline preload="auto" poster="/mision-poster.jpg" aria-hidden="true" data-autoplay>
       <source src="/mision.mp4" type="video/mp4" />
     </video>
     <div class="mision-inner">
@@ -246,15 +246,33 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
   const videos = [...document.querySelectorAll<HTMLVideoElement>('#hero-bg, video[data-autoplay]')];
   videos.forEach((v) => {
     v.muted = true;
+    v.defaultMuted = true;
     v.playsInline = true;
+    v.loop = true;
   });
-  const reproducir = () => videos.forEach((v) => v.play().catch(() => {}));
-  reproducir();
-  for (const ev of ['touchstart', 'scroll', 'click']) {
-    window.addEventListener(ev, reproducir, { once: true, passive: true });
+  const intentar = (v: HTMLVideoElement) => {
+    if (v.paused) v.play().catch(() => {});
+  };
+  const reproducirTodos = () => videos.forEach(intentar);
+  reproducirTodos();
+  // Cada video intenta arrancar cuando aparece en pantalla
+  const visor = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => e.isIntersecting && intentar(e.target as HTMLVideoElement));
+  });
+  videos.forEach((v) => visor.observe(v));
+  // Si el teléfono bloquea la reproducción automática (p. ej. modo de bajo consumo),
+  // se reintenta en cada toque hasta que todos estén reproduciéndose.
+  const alTocar = () => {
+    reproducirTodos();
+    if (videos.every((v) => !v.paused)) {
+      for (const ev of ['touchstart', 'pointerdown', 'click']) window.removeEventListener(ev, alTocar);
+    }
+  };
+  for (const ev of ['touchstart', 'pointerdown', 'click']) {
+    window.addEventListener(ev, alTocar, { passive: true });
   }
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) reproducir();
+    if (!document.hidden) reproducirTodos();
   });
 
   // Barra fija: aparece al salir del hero y se esconde al llegar al pie
