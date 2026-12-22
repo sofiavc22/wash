@@ -2339,3 +2339,179 @@ body {
 }
 .elige-cp .cp-result:empty { display: none; }
 .nowrap { white-space: nowrap; }
+
+/* ===== Agendar, paso 2: datos, sábado y pago ===== */
+.paso2 .block {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0 0 2rem;
+  box-shadow: none;
+}
+.paso2 .block legend {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 0.9rem;
+  padding: 0;
+}
+.paso2 .field {
+  margin-bottom: 1rem;
+}
+.paso2 .field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.paso2 .field input,
+.paso2 .field select {
+  min-height: 56px;
+  border-radius: 16px;
+  border: 1.5px solid #dcdcdc;
+  background: #ffffff;
+  padding: 0 1rem;
+  font-size: 1.05rem;
+  box-shadow: none;
+}
+.paso2 .field input:focus,
+.paso2 .field select:focus {
+  outline: none;
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+.paso2 .hint {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+.paso2 .dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.paso2 .date {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1rem 1rem 2.9rem;
+  background: #ffffff;
+  border: 1.5px solid #dcdcdc;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.paso2 .date input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.paso2 .date-radio {
+  position: absolute;
+  left: 1rem;
+  top: 1.05rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #bdbdbd;
+  background: #ffffff;
+}
+.paso2 .date:has(input[type='checkbox']) .date-radio {
+  border-radius: 6px;
+}
+.paso2 .date:has(input:checked) {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+  background: #ffffff;
+}
+.paso2 .date:has(input:checked) .date-radio {
+  border-color: var(--text);
+  background: var(--text);
+  box-shadow: inset 0 0 0 4px #ffffff;
+}
+.paso2 .date:has(input:focus-visible) {
+  outline: 3px solid var(--deep-blue);
+  outline-offset: 2px;
+}
+.paso2 .date:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.paso2 .date-main {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+.paso2 .date-sub {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+.paso2 .summary {
+  background: #ffffff;
+  border: 1.5px solid #dcdcdc;
+  border-radius: 24px;
+  padding: 1.25rem;
+}
+.res-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #ececec;
+  font-size: 0.95rem;
+}
+.res-fila span:first-child {
+  color: var(--text-soft);
+}
+.res-fila span:last-child {
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
+}
+.res-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 1rem;
+}
+.res-total span {
+  font-weight: 700;
+  color: var(--text);
+}
+.res-total strong {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.res-nota {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  text-align: right;
+}
+.paso2-pagar {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.paso2-pagar:hover {
+  background: #111111;
+}
+.paso2-pagar:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.paso2 .hint.center {
+  margin-top: 0.75rem;
+}

@@ -73,7 +73,7 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
         <button class="btn" type="button" id="e-enviar">Unirme a la lista de espera</button>
       </div>
 
-      <div id="resto" hidden>
+      <div id="resto" class="paso2" hidden>
         <div class="paso2-head">
           <button type="button" class="paso2-volver" id="volver">&larr; Cambiar plan o CP</button>
           <h2 class="paso2-title">Tus datos y tu recolección</h2>
@@ -111,7 +111,7 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
         <div class="block summary" id="resumen" aria-live="polite"></div>
 
         <p class="form-error" id="f-error" role="alert"></p>
-        <button class="btn btn-wide" type="submit" id="f-pagar">Pagar con Stripe</button>
+        <button class="paso2-pagar" type="submit" id="f-pagar">Pagar</button>
         <p class="hint center">Pago seguro con tarjeta en Stripe.</p>
       </div>
     </form>
@@ -139,7 +139,7 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
   const pagar = $<HTMLButtonElement>('f-pagar');
 
   const params = new URLSearchParams(location.search);
-  const disponibles = sabadosDisponibles(6);
+  const disponibles = sabadosDisponibles(4);
 
   const planActual = () => planes.find((p) => p.id === (form.elements.namedItem('plan') as RadioNodeList).value);
   const elegidos = () => [...sabBox.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value).sort();
@@ -161,13 +161,16 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
       input.name = 'sabado';
       input.value = s;
       input.checked = previos.includes(s);
+      const marca = document.createElement('span');
+      marca.className = 'date-radio';
+      marca.setAttribute('aria-hidden', 'true');
       const t = document.createElement('span');
       t.className = 'date-main';
-      t.textContent = cap(fechaLarga(s));
+      t.textContent = corta(s);
       const d = document.createElement('span');
       d.className = 'date-sub';
-      d.textContent = `Entrega: ${fechaLarga(entregaDe(s))}`;
-      label.append(input, t, d);
+      d.textContent = `Entrega ${corta(entregaDe(s)).toLowerCase()}`;
+      label.append(input, marca, t, d);
       sabBox.append(label);
     }
     limitar();
@@ -198,14 +201,22 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
     const n = plan.id === 'suelto' ? Number(pares.value) : 1;
     const total = plan.precio * n;
     const sabs = elegidos();
+    const fila = (a: string, b: string) => `<div class="res-fila"><span>${a}</span><span>${b}</span></div>`;
     const lineas = [
-      `<p><strong>${plan.nombre}</strong>: ${plan.id === 'suelto' ? `${n} ${n === 1 ? 'par' : 'pares'}` : `${plan.pares} pares al mes`}</p>`,
+      fila(`Plan ${plan.nombre}`, plan.id === 'suelto' ? `${n} ${n === 1 ? 'par' : 'pares'}` : `${plan.pares} pares al mes`),
     ];
-    if (plan.periodo === 'mes') lineas.push('<p>Tu primer mes incluye un par extra gratis.</p>');
-    for (const s of sabs) lineas.push(`<p>Recolección: ${fechaLarga(s)}. Entrega: ${fechaLarga(entregaDe(s))}.</p>`);
-    lineas.push(`<p class="total">Total hoy: ${mxn(total)}${plan.periodo === 'mes' ? ', y después cada mes' : ''}</p>`);
+    if (plan.periodo === 'mes') lineas.push(fila('Par de regalo', '1 en tu primer mes'));
+    sabs.forEach((s, i) => {
+      const etiqueta = sabs.length > 1 ? `Recolección ${i + 1}` : 'Recolección';
+      lineas.push(fila(etiqueta, `${corta(s)}, entrega ${corta(entregaDe(s)).toLowerCase()}`));
+    });
+    if (!sabs.length) lineas.push(fila('Recolección', 'Elige tu sábado'));
+    lineas.push(
+      `<div class="res-total"><span>Hoy pagas</span><strong>${mxn(total)}</strong></div>`,
+      plan.periodo === 'mes' ? `<p class="res-nota">Después, ${mxn(plan.precio)} cada mes. Cancelas cuando quieras.</p>` : '',
+    );
     resumen.innerHTML = lineas.join('');
-    pagar.textContent = `Pagar ${mxn(total)} con Stripe`;
+    pagar.textContent = `Pagar ${mxn(total)}`;
   }
 
   const paso1 = $('paso1');
@@ -258,6 +269,9 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
     window.scrollTo({ top: 0 });
   });
 
+  const fmtCorta = new Intl.DateTimeFormat('es-MX', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const corta = (iso: string) =>
+    cap(fmtCorta.format(new Date(`${iso}T12:00:00Z`)).replace(/\./g, '').replace(',', '').replace(/ de /g, ' '));
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
   form.addEventListener('change', (e) => {
