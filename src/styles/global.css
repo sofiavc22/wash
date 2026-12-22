@@ -11,7 +11,7 @@
   /* Alias usados en el resto del CSS */
   --savvy: var(--deep-blue);
   --savvy-dark: var(--deep-blue-dark);
-  --pink: var(--glacial);
+  --pink: var(--ocean); /* acento principal */
 
   /* Nombres heredados, ahora apuntan a la paleta nueva */
   --navy: var(--savvy);
@@ -1377,7 +1377,7 @@ body {
   border: 1.5px solid var(--tag);
 }
 .btn-hero:hover {
-  background: var(--ocean);
+  background: var(--glacial);
 }
 .btn-hero.btn-outline {
   background: transparent;
@@ -1736,7 +1736,7 @@ body {
   color: var(--text);
 }
 .card-plus .card-unit {
-  color: var(--text-soft);
+  color: var(--text);
 }
 .card-plus .card-star {
   color: var(--text);
