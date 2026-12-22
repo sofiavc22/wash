@@ -1,19 +1,62 @@
 ---
 import Base from '../layouts/Base.astro';
 import { planes, mxn } from '../data/config';
+const suelto = planes.find((p) => p.id === 'suelto')!;
+const plus = planes.find((p) => p.id === 'plus')!;
+const mensuales = planes.filter((p) => p.periodo === 'mes');
 ---
 
 <Base title="Agenda tu recolección | wa$h" nav={false}>
-  <section class="flow" aria-labelledby="agendar-title">
-    <h1 id="agendar-title">Revisa tu CP y elige tu plan</h1>
-    <p class="lede">Recogemos el sábado en tu puerta y te los regresamos el jueves. Puedes cambiar tu sábado hasta el jueves anterior a las 11:59 pm.</p>
-
+  <section class="flow elige" aria-labelledby="agendar-title">
     <form id="agenda" class="flow-form" novalidate>
+      <div id="paso1">
+        <h1 id="agendar-title" class="elige-title">Tenis limpios, recogidos en tu puerta.</h1>
+        <p class="elige-lede">Un lavado suelto cuesta {mxn(suelto.precio)} por par. Con suscripción pagas desde {mxn(plus.extra)}, y tu primer mes trae un par de cortesía.</p>
 
-      <div class="block">
-        <label class="block-title" for="f-cp">Código postal</label>
-        <input id="f-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" required />
-        <p class="cp-result" id="cp-msg" role="status" aria-live="polite"></p>
+        <fieldset class="elige-planes">
+          <legend class="sr-only">Elige tu plan</legend>
+          {
+            mensuales.map((p) => (
+              <label class={`opcion${p.destacado ? ' opcion-destacada' : ''}`}>
+                {p.destacado && <span class="opcion-badge">Mejor precio</span>}
+                <input type="radio" name="plan" value={p.id} />
+                <span class="opcion-radio" aria-hidden="true" />
+                <span class="opcion-info">
+                  <span class="opcion-nombre">{p.nombre}</span>
+                  <span class="opcion-detalle">{p.pares} pares, {mxn(p.precio)} al mes</span>
+                  <span class="opcion-ahorro">Ahorras {mxn(suelto.precio * (p.pares ?? 0) - p.precio)} al mes</span>
+                </span>
+                <span class="opcion-precio">
+                  <span class="opcion-monto">{mxn(Math.round(p.precio / (p.pares ?? 1)))}</span>
+                  <span class="opcion-unidad">/ par</span>
+                </span>
+              </label>
+            ))
+          }
+
+          <p class="elige-o" aria-hidden="true"><span>o</span></p>
+
+          <label class="opcion opcion-suelto">
+            <input type="radio" name="plan" value="suelto" />
+            <span class="opcion-info">
+              <span class="opcion-nombre-chico">Solo un lavado</span>
+              <span class="opcion-detalle">Sin membresía. Pagas por par cuando agendas.</span>
+            </span>
+            <span class="opcion-precio-chico">{mxn(suelto.precio)} / par</span>
+            <span class="opcion-radio" aria-hidden="true" />
+          </label>
+        </fieldset>
+
+        <div class="elige-cp">
+          <label class="elige-label" for="f-cp">Código postal</label>
+          <div class="elige-cp-fila">
+            <input id="f-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="52938" required />
+            <button class="elige-continuar" type="button" id="continuar">Continuar</button>
+          </div>
+          <p class="cp-result" id="cp-msg" role="status" aria-live="polite"></p>
+        </div>
+
+        <p class="elige-nota">Los ahorros comparan cada plan con {mxn(suelto.precio)} por par del lavado suelto.</p>
       </div>
 
       <div id="espera" class="block espera" hidden>
@@ -30,28 +73,12 @@ import { planes, mxn } from '../data/config';
         <button class="btn" type="button" id="e-enviar">Unirme a la lista de espera</button>
       </div>
 
-      <div id="resto">
-        <fieldset class="block">
-        <legend>Plan</legend>
-        <div class="plan-pick">
-          {
-            planes.map((p) => (
-              <label class="pick">
-                <input type="radio" name="plan" value={p.id} />
-                <span class="pick-name">{p.nombre}</span>
-                <span class="pick-price">
-                  {mxn(p.precio)}/{p.periodo}
-                </span>
-                <span class="pick-note">
-                  {p.periodo === 'mes'
-                    ? `${p.pares} pares, ${p.recolecciones} ${p.recolecciones === 1 ? 'recolección' : 'recolecciones'} al mes`
-                    : 'Por par, sin membresía'}
-                </span>
-              </label>
-            ))
-          }
+      <div id="resto" hidden>
+        <div class="paso2-head">
+          <button type="button" class="paso2-volver" id="volver">&larr; Cambiar plan o CP</button>
+          <h2 class="paso2-title">Tus datos y tu recolección</h2>
+          <p class="paso2-elegido" id="elegido"></p>
         </div>
-      </fieldset>
         <fieldset class="block">
           <legend>Tus datos</legend>
           <div class="field">
@@ -181,27 +208,55 @@ import { planes, mxn } from '../data/config';
     pagar.textContent = `Pagar ${mxn(total)} con Stripe`;
   }
 
-  function revisarCp() {
-    const v = cp.value.trim();
+  const paso1 = $('paso1');
+  const elegido = $('elegido');
+
+  function limpiarCp() {
+    cpMsg.textContent = '';
     cpMsg.className = 'cp-result';
-    if (!/^\d{5}$/.test(v)) {
-      cpMsg.textContent = '';
-      espera.hidden = true;
-      resto.hidden = false;
+    espera.hidden = true;
+  }
+
+  function continuar() {
+    const v = cp.value.trim();
+    const plan = planActual();
+    cpMsg.className = 'cp-result';
+    if (!plan) {
+      cpMsg.textContent = 'Elige un plan para continuar.';
+      cpMsg.classList.add('is-bad');
       return;
     }
-    if (cpsCubiertos.includes(v)) {
-      cpMsg.textContent = '¡Sí tenemos cobertura!';
-      cpMsg.classList.add('is-ok');
-      espera.hidden = true;
-      resto.hidden = false;
-    } else {
+    if (!/^\d{5}$/.test(v)) {
+      cpMsg.textContent = 'Escribe tu código postal de 5 dígitos.';
+      cpMsg.classList.add('is-bad');
+      cp.focus();
+      return;
+    }
+    if (!cpsCubiertos.includes(v)) {
       cpMsg.textContent = 'Todavía no llegamos a tu zona.';
       cpMsg.classList.add('is-bad');
       espera.hidden = false;
-      resto.hidden = true;
+      return;
     }
+    espera.hidden = true;
+    elegido.innerHTML = `<strong>${plan.nombre}</strong>, ${plan.periodo === 'mes' ? `${mxn(plan.precio)} al mes` : `${mxn(plan.precio)} por par`}. CP ${v}: ¡sí tenemos cobertura!`;
+    paso1.hidden = true;
+    resto.hidden = false;
+    window.scrollTo({ top: 0 });
   }
+
+  $('continuar').addEventListener('click', continuar);
+  cp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      continuar();
+    }
+  });
+  $('volver').addEventListener('click', () => {
+    resto.hidden = true;
+    paso1.hidden = false;
+    window.scrollTo({ top: 0 });
+  });
 
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -215,7 +270,7 @@ import { planes, mxn } from '../data/config';
     fError.textContent = '';
     pintarResumen();
   });
-  cp.addEventListener('input', revisarCp);
+  cp.addEventListener('input', limpiarCp);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -281,14 +336,11 @@ import { planes, mxn } from '../data/config';
   });
 
   // Estado inicial desde la URL (?plan=basico o ?cp=52938)
-  const planInicial = params.get('plan') || 'basico';
+  const planInicial = params.get('plan') || '';
   const radio = form.querySelector<HTMLInputElement>(`input[name="plan"][value="${planInicial}"]`);
   if (radio) radio.checked = true;
   paresField.hidden = planInicial !== 'suelto';
-  if (params.get('cp')) {
-    cp.value = params.get('cp')!.replace(/\D/g, '').slice(0, 5);
-    revisarCp();
-  }
+  if (params.get('cp')) cp.value = params.get('cp')!.replace(/\D/g, '').slice(0, 5);
   pintarSabados();
   pintarResumen();
 </script>
