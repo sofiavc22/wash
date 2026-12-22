@@ -1747,3 +1747,11 @@ body {
 .card-plus .card-btn:hover {
   background: #444444;
 }
+.card-unit {
+  display: grid;
+  gap: 0.2rem;
+  line-height: 1.2;
+}
+.card-currency {
+  font-weight: 800;
+}

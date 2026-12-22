@@ -154,7 +154,7 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
             <h3 class="card-name">{p.nombre}</h3>
             <p class="card-price">
               <span class="card-amount">{mxn(p.precio)}</span>
-              <span class="card-unit">{unidad}</span>
+              <span class="card-unit"><span class="card-currency">MXN</span>{unidad}</span>
             </p>
             <ul class="card-list">
               {incluye.map((i) => (
