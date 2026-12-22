@@ -1772,3 +1772,16 @@ body {
   margin-bottom: 2.5rem;
   max-width: 14ch;
 }
+
+/* Tarjeta Plus: letras en blanco */
+.card-plus .card-name,
+.card-plus .card-amount,
+.card-plus .card-list li,
+.card-plus .card-unit,
+.card-plus .card-star {
+  color: #ffffff;
+}
+.card-plus .card-list,
+.card-plus .card-list li {
+  border-color: rgba(255, 255, 255, 0.35);
+}
