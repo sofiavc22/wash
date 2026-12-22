@@ -897,7 +897,7 @@ select:disabled {
 
 /* Marquesina */
 .marquee {
-  border-block: 2px solid var(--ink);
+  border-block: 2px solid var(--text);
   overflow: hidden;
   background: var(--paper);
 }
@@ -907,7 +907,7 @@ select:disabled {
 }
 .marquee-alt {
   background: var(--glacial);
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--text);
 }
 .marquee-track {
   display: flex;
@@ -2069,4 +2069,15 @@ body {
     padding-inline: 0.6rem;
     gap: 0.35rem 0.55rem;
   }
+}
+
+/* Botón principal del hero: gris oscuro como el texto, letras blancas */
+.hero .btn-hero:not(.btn-outline) {
+  background: var(--text);
+  border-color: var(--text);
+  color: #ffffff;
+}
+.hero .btn-hero:not(.btn-outline):hover {
+  background: #111111;
+  border-color: #111111;
 }
