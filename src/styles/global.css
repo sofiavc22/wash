@@ -11,7 +11,7 @@
   /* Alias usados en el resto del CSS */
   --savvy: var(--deep-blue);
   --savvy-dark: var(--deep-blue-dark);
-  --pink: var(--ocean); /* acento principal */
+  --pink: var(--glacial); /* acento claro del resto de la página */
 
   /* Nombres heredados, ahora apuntan a la paleta nueva */
   --navy: var(--savvy);
@@ -906,7 +906,7 @@ select:disabled {
   padding: 0.7rem 0;
 }
 .marquee-alt {
-  background: var(--ocean);
+  background: var(--glacial);
   border-top: 2px solid var(--ink);
 }
 .marquee-track {
@@ -1122,7 +1122,7 @@ select:disabled {
 
 /* Banner final */
 .banner {
-  background: var(--ocean);
+  background: var(--glacial);
   border-block: 2px solid var(--ink);
   padding: clamp(3.5rem, 9vw, 7rem) var(--gutter);
   display: grid;
@@ -1377,7 +1377,7 @@ body {
   border: 1.5px solid var(--tag);
 }
 .btn-hero:hover {
-  background: var(--glacial);
+  background: #c5cdd8;
 }
 .btn-hero.btn-outline {
   background: transparent;
@@ -1784,4 +1784,37 @@ body {
 .card-plus .card-list,
 .card-plus .card-list li {
   border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Tarjetas de planes: se quedan en Ocean City */
+.card-star {
+  color: var(--ocean);
+}
+.card-badge,
+.card-sticker {
+  background: var(--ocean);
+}
+.card-btn {
+  background: var(--ocean);
+  border-color: var(--ocean);
+}
+.card-btn:hover {
+  background: var(--glacial);
+}
+.card-plus {
+  background: var(--ocean);
+  border-color: var(--ocean);
+}
+.card-plus .card-badge {
+  background: var(--text);
+}
+.card-plus .card-sticker {
+  background: var(--ivory);
+}
+.card-plus .card-btn {
+  background: var(--text);
+  border-color: var(--text);
+}
+.card-plus .card-btn:hover {
+  background: #444444;
 }
