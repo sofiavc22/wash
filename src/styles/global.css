@@ -1902,9 +1902,9 @@ body {
   gap: 0.35rem 0.9rem;
   background: var(--nylon);
   color: #ffffff;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font);
   font-size: 0.8125rem;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0.02em;
   padding: 0.7rem 1rem;
   line-height: 1.4;
@@ -2033,11 +2033,11 @@ body {
   max-width: 34rem;
 }
 .mision h2 {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-weight: 400;
-  font-size: clamp(1.9rem, 8.5vw, 3.2rem);
-  line-height: 1.25;
-  letter-spacing: 0.01em;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(2rem, 9vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: #ffffff;
   text-wrap: balance;
 }
@@ -2050,9 +2050,10 @@ body {
   border-radius: 999px;
   background: #1f1f1f;
   color: #ffffff;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 0.95rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
 }
