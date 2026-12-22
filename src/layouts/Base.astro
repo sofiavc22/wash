@@ -1,8 +1,8 @@
 ---
 import '@fontsource-variable/manrope';
-import '@fontsource/instrument-serif/400.css';
 import '../styles/global.css';
 import { negocio } from '../data/config';
+import logoSvg from '../assets/logo.svg?raw';
 
 interface Props {
   title: string;
@@ -43,7 +43,7 @@ const {
           <span class="icon-btn" aria-hidden="true" />
         )
       }
-      <a href="/" class="logo" aria-label="wa$h, inicio">wa$h</a>
+      <a href="/" class="logo" aria-label="wa$h, inicio"><Fragment set:html={logoSvg} /></a>
       <a class="icon-btn" href="/agendar" aria-label="Revisar mi código postal">
         <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </a>
@@ -65,7 +65,7 @@ const {
     </main>
     <footer class="footer">
       <div class="footer-about">
-        <p class="logo">wa$h</p>
+        <p class="logo" role="img" aria-label="wa$h"><Fragment set:html={logoSvg} /></p>
         <p class="muted">Lavado de tenis a mano, a domicilio, en Atizapán de Zaragoza, Cuautitlán Izcalli y Coacalco, Estado de México.</p>
       </div>
       <nav class="footer-cols" aria-label="Pie de página">
