@@ -35,11 +35,11 @@ export const faqs = [
   },
   {
     q: '¿Cómo funciona la recolección?',
-    a: 'Recogemos los sábados durante todo el día. El viernes antes te pedimos por WhatsApp tu dirección o ubicación y el acceso en la caseta. El sábado dejas tus tenis en una bolsa en tu puerta.',
+    a: 'Recogemos los sábados durante todo el día. El viernes antes te pedimos por WhatsApp tu dirección o ubicación. El sábado dejas tus tenis en una bolsa en tu puerta o, si vives en privada, en la caseta de seguridad.',
   },
   {
     q: '¿Cuánto tardan?',
-    a: 'Recogemos el sábado y te los regresamos el jueves siguiente en tu puerta.',
+    a: 'Recogemos el sábado y te los regresamos el jueves siguiente en tu puerta o en la caseta.',
   },
   {
     q: '¿Cómo funciona el par gratis?',
@@ -59,6 +59,6 @@ export const faqs = [
   },
   {
     q: '¿Tengo que estar en casa?',
-    a: 'No. Dejas la bolsa en tu puerta el sábado y el jueves te la regresamos ahí mismo, con foto por WhatsApp en los dos momentos.',
+    a: 'No. Dejas la bolsa en tu puerta o en la caseta de seguridad el sábado y el jueves te la regresamos ahí mismo, con foto por WhatsApp en los dos momentos.',
   },
 ];
