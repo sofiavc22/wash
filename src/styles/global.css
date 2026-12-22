@@ -1999,3 +1999,63 @@ body {
   vertical-align: middle;
   margin: 0 0.7rem;
 }
+
+/* ===== Misión con video (referencia Sneaker Laundry) ===== */
+.mision {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 80svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+.mision-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.mision::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.35);
+}
+.mision-inner {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  max-width: 34rem;
+}
+.mision h2 {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 8.5vw, 3.2rem);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+.btn-mono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 2.5rem;
+  border-radius: 999px;
+  background: #1f1f1f;
+  color: #ffffff;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.btn-mono:hover {
+  background: var(--deep-blue);
+}
