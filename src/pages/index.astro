@@ -144,6 +144,12 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
       {
         tarjetas.map(({ plan: p, etiqueta, unidad, incluye, cta }) => (
           <article class="card">
+            {p.periodo === 'mes' && (
+              <p class="card-sticker" aria-label={`${p.pares + 1} pares el primer mes`}>
+                <strong>{p.pares + 1} pares</strong>
+                <span>el primer mes</span>
+              </p>
+            )}
             {etiqueta && <p class="card-badge">{etiqueta}</p>}
             <h3 class="card-name">{p.nombre}</h3>
             <p class="card-price">

@@ -1672,3 +1672,42 @@ body {
 .precios-dark .extras li {
   border-color: rgba(245, 244, 240, 0.12);
 }
+
+/* Sticker del primer mes en las tarjetas */
+.card {
+  position: relative;
+}
+.card-sticker {
+  position: absolute;
+  top: -18px;
+  right: 14px;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: var(--champagne);
+  color: var(--text);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 0.1rem;
+  transform: rotate(10deg);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  outline: 2px dashed rgba(43, 43, 43, 0.35);
+  outline-offset: -8px;
+  line-height: 1.1;
+  margin: 0;
+}
+.card-sticker strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.card-sticker span {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cards {
+  row-gap: 2rem;
+}
