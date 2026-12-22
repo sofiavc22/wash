@@ -17,23 +17,23 @@ const tarjetas = [
   {
     plan: planes.find((p) => p.id === 'suelto')!,
     etiqueta: '',
-    incluye: ['Lavado estándar por par', 'Recolección el sábado, entrega el jueves', 'Sin membresía'],
-    porPar: 'Pagas cada par al agendar',
-    cta: 'Agendar recolección',
+    unidad: 'Por par',
+    incluye: ['1 lavado estándar', 'Recolección y entrega en tu puerta', 'Sin membresía'],
+    cta: 'Elegir Suelto',
   },
   {
     plan: basico,
     etiqueta: 'Más flexible',
-    incluye: ['3 pares al mes', '1 recolección al mes', 'Par extra gratis el primer mes'],
-    porPar: `${mxn(Math.round(basico.precio / basico.pares))} por par`,
-    cta: 'Empezar con par gratis',
+    unidad: 'Al mes',
+    incluye: ['3 pares al mes', '1 recolección al mes', '1 par de cortesía el primer mes', `${mxn(basico.extra!)} por par`],
+    cta: 'Elegir Básico',
   },
   {
     plan: plus,
     etiqueta: 'Mejor precio por par',
-    incluye: ['5 pares al mes', '2 recolecciones al mes', 'Par extra gratis el primer mes'],
-    porPar: `${mxn(Math.round(plus.precio / plus.pares))} por par`,
-    cta: 'Empezar con par gratis',
+    unidad: 'Al mes',
+    incluye: ['5 pares al mes', '2 recolecciones al mes', '1 par de cortesía el primer mes', `${mxn(plus.extra!)} por par`],
+    cta: 'Elegir Plus',
   },
 ];
 
@@ -136,22 +136,31 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
   </section>
 
   <!-- 7. Precios -->
-  <section class="section" id="precios" aria-labelledby="precios-title">
-    <h2 id="precios-title" class="section-title">Elige tu plan.</h2>
-    <div class="plans">
+  <section class="precios-dark" id="precios" aria-labelledby="precios-title">
+    <div class="precios-inner">
+    <h2 id="precios-title" class="precios-title">Elige tu plan.</h2>
+    <p class="precios-lede">Desde un par suelto hasta todos tus tenis del mes. Las suscripciones empiezan con un par de cortesía.</p>
+    <div class="cards">
       {
-        tarjetas.map(({ plan: p, etiqueta, incluye, porPar, cta }) => (
-          <article class:list={['tag', 'plan', `plan-${p.id}`]}>
-            <span class="tag-hole" aria-hidden="true" />
-            <p class="plan-ticket">{etiqueta || 'Sin membresía'}</p>
-            <h3>{p.nombre}</h3>
-            <p class="price">
-              {mxn(p.precio)}
-              <span>/{p.periodo}</span>
+        tarjetas.map(({ plan: p, etiqueta, unidad, incluye, cta }) => (
+          <article class="card">
+            {etiqueta && <p class="card-badge">{etiqueta}</p>}
+            <h3 class="card-name">{p.nombre}</h3>
+            <p class="card-price">
+              <span class="card-amount">{mxn(p.precio)}</span>
+              <span class="card-unit">{unidad}</span>
             </p>
-            <ul class="plan-list">{incluye.map((i) => <li>{i}</li>)}</ul>
-            <p class="plan-extra">{porPar}</p>
-            <a class="btn" href={`/agendar?plan=${p.id}`}>{cta}</a>
+            <ul class="card-list">
+              {incluye.map((i) => (
+                <li>
+                  <span class="card-star" aria-hidden="true">✦</span>
+                  {i}
+                </li>
+              ))}
+            </ul>
+            <a class="btn btn-hero card-btn" href={`/agendar?plan=${p.id}`}>
+              {cta} <span aria-hidden="true">&rarr;</span>
+            </a>
           </article>
         ))
       }
@@ -174,6 +183,7 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
         </ul>
         <p class="muted small">Los pares extra se suman a cualquier recolección del mes.</p>
       </div>
+    </div>
     </div>
   </section>
 
