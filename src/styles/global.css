@@ -1755,3 +1755,7 @@ body {
 .card-currency {
   font-weight: 800;
 }
+.pasos-title {
+  margin-bottom: 2.5rem;
+  max-width: 14ch;
+}
