@@ -61,10 +61,16 @@ export const POST: APIRoute = async ({ request }) => {
     ]]);
 
     const sabados = (m.sabados || '').split(',').filter(Boolean);
-    const link = linkAgendar(s.id, plan.id, sabados.length);
-    await hoja.agregar('Recolecciones', sabados.map((sab) => [
+    const total = Math.max(sabados.length, plan.recolecciones);
+    const link = linkAgendar(s.id, plan.id, total);
+    const filas = sabados.map((sab) => [
       s.id, m.nombre, m.whatsapp, plan.nombre, sab, entregaDe(sab), textoPares(plan.id, true, m.pares || '1'), 'no', 'agendada', link,
-    ]));
+    ]);
+    // Plus con una sola fecha elegida: la segunda recolección queda por agendar con el mismo link.
+    for (let i = sabados.length; i < total; i++) {
+      filas.push([s.id, m.nombre, m.whatsapp, plan.nombre, '', '', textoPares(plan.id, true, m.pares || '1'), 'no', 'por agendar', link]);
+    }
+    await hoja.agregar('Recolecciones', filas);
   }
 
   if (evento.type === 'invoice.paid') {

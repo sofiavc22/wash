@@ -29,8 +29,9 @@ export const POST: APIRoute = async ({ request }) => {
   if (!nombre) return json({ error: 'Escribe tu nombre.' }, 400);
   if (whatsapp.length !== 10) return json({ error: 'Tu WhatsApp debe tener 10 dígitos.' }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return json({ error: 'Revisa tu correo.' }, 400);
-  if (sabados.length !== plan.recolecciones || new Set(sabados).size !== sabados.length) {
-    return json({ error: plan.recolecciones === 2 ? 'Elige dos sábados distintos.' : 'Elige tu sábado.' }, 400);
+  // En Plus se puede agendar una recolección ahora y dejar la segunda para después.
+  if (sabados.length < 1 || sabados.length > plan.recolecciones || new Set(sabados).size !== sabados.length) {
+    return json({ error: plan.recolecciones === 2 ? 'Elige uno o dos sábados distintos.' : 'Elige tu sábado.' }, 400);
   }
   if (!sabados.every((s) => abierto(s))) {
     return json({ error: 'Uno de los sábados ya cerró. La fecha límite es el jueves a las 11:59 pm.' }, 400);

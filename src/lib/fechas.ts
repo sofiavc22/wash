@@ -30,9 +30,19 @@ export function esSabado(iso: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(iso) && new Date(iso + 'T12:00:00Z').getUTCDay() === 6;
 }
 
+/**
+ * Sábados sin recolección (vacaciones, días festivos). No se muestran ni se
+ * pueden agendar; al cliente no se le explica el motivo. Formato 'AAAA-MM-DD'.
+ */
+export const SABADOS_SIN_RECOLECCION: string[] = ['2026-12-26'];
+
 /** ¿Todavía se puede agendar (o reagendar) ese sábado? */
 export function abierto(sabado: string, ahora = new Date()): boolean {
-  return esSabado(sabado) && ahora.getTime() <= cierreDe(sabado).getTime();
+  return (
+    esSabado(sabado) &&
+    !SABADOS_SIN_RECOLECCION.includes(sabado) &&
+    ahora.getTime() <= cierreDe(sabado).getTime()
+  );
 }
 
 /** Próximos `n` sábados que todavía se pueden agendar. */

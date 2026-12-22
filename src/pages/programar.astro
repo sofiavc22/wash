@@ -38,7 +38,7 @@ import Base from '../layouts/Base.astro';
     const boxes = [...box.querySelectorAll<HTMLInputElement>('input')];
     if (n > 1) {
       const llenos = boxes.filter((b) => b.checked).length >= n;
-      boxes.forEach((b) => (b.disabled = llenos && !b.checked));
+      boxes.forEach((b) => (b.disabled = b.dataset.fijo === '1' || (llenos && !b.checked)));
     }
   }
 
@@ -55,11 +55,15 @@ import Base from '../layouts/Base.astro';
       intro.textContent = `${nombre}tu recolección ya está confirmada para el ${d.actuales.map(fechaLarga).join(' y el ')}. La fecha límite para cambiarla ya pasó.`;
       return;
     }
-    intro.textContent = d.actuales.length
+    const fijos: string[] = d.fijos || [];
+    intro.textContent = d.actuales.length && d.actuales.length < n
+      ? `${nombre}ya tienes agendado el ${d.actuales.map(fechaLarga).join(' y el ')}. Elige la fecha de tu otra recolección.`
+      : d.actuales.length
       ? `${nombre}tu plan ${d.plan} está agendado para el ${d.actuales.map(fechaLarga).join(' y el ')}. Si quieres, cámbialo aquí.`
       : `${nombre}elige ${n > 1 ? 'tus dos sábados' : 'tu sábado'} de recolección de este mes.`;
     leyenda.textContent = n > 1 ? 'Elige dos sábados distintos' : 'Elige tu sábado';
-    for (const s of d.disponibles as string[]) {
+    const lista = [...fijos, ...(d.disponibles as string[]).filter((s) => !fijos.includes(s))];
+    for (const s of lista) {
       const label = document.createElement('label');
       label.className = 'date';
       const input = document.createElement('input');
@@ -67,12 +71,16 @@ import Base from '../layouts/Base.astro';
       input.name = 'sabado';
       input.value = s;
       input.checked = d.actuales.includes(s);
+      if (fijos.includes(s)) {
+        input.disabled = true;
+        input.dataset.fijo = '1';
+      }
       const a = document.createElement('span');
       a.className = 'date-main';
       a.textContent = cap(fechaLarga(s));
       const b = document.createElement('span');
       b.className = 'date-sub';
-      b.textContent = `Entrega: ${fechaLarga(entregaDe(s))}`;
+      b.textContent = fijos.includes(s) ? 'Ya confirmada' : `Entrega: ${fechaLarga(entregaDe(s))}`;
       label.append(input, a, b);
       box.append(label);
     }

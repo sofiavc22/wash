@@ -35,4 +35,6 @@ import Base from '../layouts/Base.astro';
   };
   if (plan) p(`Plan ${plan.nombre}${plan.periodo === 'mes' ? '. Tu primer mes incluye un par extra gratis.' : '.'}`);
   for (const s of sabados) p(`Recogemos el ${fechaLarga(s)} y entregamos el ${fechaLarga(entregaDe(s))}.`);
+  if (plan && sabados.length && sabados.length < (plan.recolecciones || 1))
+    p('Tu segunda recolección la agendas cuando quieras con el link que te mandamos por WhatsApp.');
 </script>

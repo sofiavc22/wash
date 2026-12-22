@@ -15,9 +15,12 @@ async function cargar(token: string) {
   const filas = (await hoja.leer('Recolecciones')).filter((r) => r.valores[C.ref] === datos.ref);
   if (!filas.length) return { error: 'No encontramos estas recolecciones.' as const };
   const actuales = filas.map((f) => f.valores[C.sabado] || '').filter(Boolean);
-  // Se puede cambiar mientras ningún sábado ya agendado haya cerrado.
-  const editable = actuales.every((s) => abierto(s));
-  return { datos, hoja, filas, actuales, editable };
+  // Sábados que ya cerraron: se quedan fijos y no se pueden cambiar.
+  const fijos = actuales.filter((s) => !abierto(s));
+  const pendientes = filas.some((f) => !f.valores[C.sabado]);
+  // Se puede cambiar si nada ha cerrado, o si aún queda una recolección por agendar (Plus).
+  const editable = fijos.length === 0 || pendientes;
+  return { datos, hoja, filas, actuales, fijos, editable };
 }
 
 export const GET: APIRoute = async ({ url }) => {
@@ -29,6 +32,7 @@ export const GET: APIRoute = async ({ url }) => {
     n: r.datos.n,
     nombre: r.filas[0].valores[C.nombre] || '',
     actuales: r.actuales,
+    fijos: r.fijos,
     editable: r.editable,
     disponibles: sabadosDisponibles(6),
   });
@@ -44,13 +48,19 @@ export const POST: APIRoute = async ({ request }) => {
   if (sabados.length !== r.datos.n || new Set(sabados).size !== sabados.length) {
     return json({ error: r.datos.n === 2 ? 'Elige dos sábados distintos.' : 'Elige tu sábado.' }, 400);
   }
-  if (!sabados.every((s) => abierto(s))) {
+  if (!r.fijos.every((s) => sabados.includes(s))) {
+    return json({ error: 'Esa recolección ya está confirmada y no se puede cambiar.' }, 400);
+  }
+  const nuevos = sabados.filter((s) => !r.fijos.includes(s));
+  if (!nuevos.every((s) => abierto(s))) {
     return json({ error: 'Uno de los sábados ya cerró. La fecha límite es el jueves a las 11:59 pm.' }, 400);
   }
 
-  for (const [i, fila] of r.filas.slice(0, sabados.length).entries()) {
-    await r.hoja.escribir('Recolecciones', fila.fila, C.sabado, sabados[i]);
-    await r.hoja.escribir('Recolecciones', fila.fila, C.jueves, entregaDe(sabados[i]));
+  // Las filas con un sábado fijo no se tocan; las demás reciben los sábados nuevos.
+  const libres = r.filas.filter((f) => !r.fijos.includes(f.valores[C.sabado] || ''));
+  for (const [i, fila] of libres.slice(0, nuevos.length).entries()) {
+    await r.hoja.escribir('Recolecciones', fila.fila, C.sabado, nuevos[i]);
+    await r.hoja.escribir('Recolecciones', fila.fila, C.jueves, entregaDe(nuevos[i]));
     await r.hoja.escribir('Recolecciones', fila.fila, C.estado, 'agendada');
   }
   return json({ ok: true, sabados, entregas: sabados.map(entregaDe) });

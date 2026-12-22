@@ -148,9 +148,9 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
     const plan = planActual();
     const multiple = (plan?.recolecciones || 1) > 1;
     const previos = elegidos();
-    sabLegend.textContent = multiple ? 'Tus dos sábados de recolección' : 'Sábado de recolección';
+    sabLegend.textContent = multiple ? 'Tus sábados de recolección' : 'Sábado de recolección';
     sabHint.textContent = multiple
-      ? 'Elige dos sábados distintos. Recogemos durante todo el día.'
+      ? 'Elige uno o dos sábados. Si prefieres, la segunda recolección la agendas después.'
       : 'Recogemos durante todo el sábado.';
     sabBox.innerHTML = '';
     for (const s of disponibles) {
@@ -207,10 +207,11 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
     ];
     if (plan.periodo === 'mes') lineas.push(fila('Par de regalo', '1 en tu primer mes'));
     sabs.forEach((s, i) => {
-      const etiqueta = sabs.length > 1 ? `Recolección ${i + 1}` : 'Recolección';
+      const etiqueta = (plan.recolecciones || 1) > 1 ? `Recolección ${i + 1}` : 'Recolección';
       lineas.push(fila(etiqueta, `${corta(s)}, entrega ${corta(entregaDe(s)).toLowerCase()}`));
     });
     if (!sabs.length) lineas.push(fila('Recolección', 'Elige tu sábado'));
+    else if (sabs.length < (plan.recolecciones || 1)) lineas.push(fila(`Recolección ${sabs.length + 1}`, 'La agendas después'));
     lineas.push(
       `<div class="res-total"><span>Hoy pagas</span><strong>${mxn(total)}</strong></div>`,
       plan.periodo === 'mes' ? `<p class="res-nota">Después, ${mxn(plan.precio)} cada mes. Cancelas cuando quieras.</p>` : '',
@@ -304,7 +305,7 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
     if (!datos.nombre) falta.push('tu nombre');
     if (datos.whatsapp.length !== 10) falta.push('tu WhatsApp de 10 dígitos');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) falta.push('tu correo');
-    if (plan && datos.sabados.length !== plan.recolecciones) falta.push(plan.recolecciones > 1 ? 'tus dos sábados' : 'tu sábado');
+    if (plan && !datos.sabados.length) falta.push('tu sábado');
     if (falta.length) {
       fError.textContent = `Falta ${falta.join(', ')}.`;
       return;
