@@ -1,5 +1,8 @@
 ---
 import '@fontsource-variable/manrope';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import { negocio } from '../data/config';
 
@@ -11,7 +14,7 @@ interface Props {
 }
 const {
   title,
-  description = 'Lavado de tenis a mano por suscripción. Recogemos el sábado en tu puerta y te los regresamos el jueves.',
+  description = 'Lavado de tenis a mano por suscripción. Recogemos en tu puerta y te los regresamos limpios.',
   nav = true,
   overlay = false,
 } = Astro.props;
@@ -25,25 +28,40 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#2a4d88" />
   </head>
   <body>
     <a class="skip" href="#main">Ir al contenido</a>
-    <div class:list={['top', { 'top-over': overlay }]}>
-    <p class="announce">¿Nuevo en wa$h? Tu primer mes trae un par de cortesía.</p>
-    <header class:list={['topbar', { 'topbar-over': overlay }]}>
-      <a href="/" class="logo" aria-label="wa$h, inicio">wa$h</a>
+    <p class="announce">
+      ¿Nuevo en wa$h? Tu primer mes trae un par de cortesía.<span class="announce-sep" aria-hidden="true"></span><a href="/agendar">AGENDAR</a>
+    </p>
+    <header class="topbar">
       {
-        nav && (
-          <nav aria-label="Principal">
-            <a href="/#proceso">Cómo funciona</a>
-            <a href="/#incluye">Qué incluye</a>
-            <a href="/#precios">Precios</a>
-          </nav>
+        nav ? (
+          <button class="icon-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        ) : (
+          <span class="icon-btn" aria-hidden="true" />
         )
       }
-      <a class="btn btn-small" href="/agendar">Obtén tu par gratis</a>
+      <a href="/" class="logo" aria-label="wa$h, inicio">wa$h</a>
+      <a class="icon-btn" href="/agendar" aria-label="Revisar mi código postal">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </a>
     </header>
-    </div>
+    {
+      nav && (
+        <nav class="menu" id="menu" aria-label="Principal" hidden>
+          <a href="/#proceso">Cómo funciona</a>
+          <a href="/#incluye">Qué incluye</a>
+          <a href="/#precios">Precios</a>
+          <a href="/cobertura">Cobertura</a>
+          <a href="/preguntas">Preguntas</a>
+          <a class="btn btn-wide" href="/agendar">Revisar mi CP</a>
+        </nav>
+      )
+    }
     <main id="main">
       <slot />
     </main>
@@ -76,5 +94,23 @@ const {
         <a class="btn btn-small" href="/agendar">Revisar mi CP</a>
       </div>
     </footer>
+    <script>
+      const btn = document.getElementById('menu-btn');
+      const menu = document.getElementById('menu');
+      if (btn && menu) {
+        const abrir = (si: boolean) => {
+          menu.hidden = !si;
+          btn.setAttribute('aria-expanded', String(si));
+          btn.setAttribute('aria-label', si ? 'Cerrar menú' : 'Abrir menú');
+        };
+        btn.addEventListener('click', () => abrir(menu.hidden));
+        menu.addEventListener('click', (e) => {
+          if ((e.target as HTMLElement).closest('a')) abrir(false);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') abrir(false);
+        });
+      }
+    </script>
   </body>
 </html>

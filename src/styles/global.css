@@ -1892,3 +1892,110 @@ body {
     margin-inline: -1.25rem;
   }
 }
+
+/* ===== Encabezado estilo Sneaker Laundry ===== */
+.announce {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.9rem;
+  background: var(--nylon);
+  color: #ffffff;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  padding: 0.7rem 1rem;
+  line-height: 1.4;
+}
+.announce-sep {
+  width: 1px;
+  height: 1.2em;
+  background: rgba(255, 255, 255, 0.7);
+}
+.announce a {
+  color: #ffffff;
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--concerto);
+}
+.topbar .logo {
+  justify-self: center;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 2.4rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--text);
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  padding: 0;
+}
+.icon-btn:last-child {
+  justify-self: end;
+}
+.menu {
+  position: sticky;
+  top: 61px;
+  z-index: 14;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 1.25rem 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--concerto);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+.menu a:not(.btn) {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--concerto);
+}
+.menu .btn {
+  margin-top: 1rem;
+}
+.footer .logo {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 2.4rem;
+}
+/* El hero ya no va debajo del encabezado */
+.hero-video {
+  min-height: calc(100svh - 110px);
+}
+.hero-video .hero-inner {
+  padding-top: 3rem;
+}
+.announce {
+  display: block;
+  text-align: center;
+  font-size: 0.78rem;
+}
+.announce-sep {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 0.7rem;
+}
