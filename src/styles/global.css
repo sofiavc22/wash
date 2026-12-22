@@ -1711,3 +1711,39 @@ body {
 .cards {
   row-gap: 2rem;
 }
+
+/* Tarjeta de Plus en Champagne */
+.card-plus {
+  background: var(--champagne);
+  border-color: var(--champagne);
+}
+.card-plus .card-name,
+.card-plus .card-amount,
+.card-plus .card-list li {
+  color: var(--text);
+}
+.card-plus .card-unit {
+  color: var(--text-soft);
+}
+.card-plus .card-star {
+  color: var(--text);
+}
+.card-plus .card-list,
+.card-plus .card-list li {
+  border-color: rgba(43, 43, 43, 0.18);
+}
+.card-plus .card-badge {
+  background: var(--text);
+  color: var(--ivory);
+}
+.card-plus .card-sticker {
+  background: var(--ivory);
+}
+.card-plus .card-btn {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--ivory);
+}
+.card-plus .card-btn:hover {
+  background: #444444;
+}

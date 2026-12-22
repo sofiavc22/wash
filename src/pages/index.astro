@@ -18,21 +18,21 @@ const tarjetas = [
     plan: planes.find((p) => p.id === 'suelto')!,
     etiqueta: '',
     unidad: 'Por par',
-    incluye: ['1 lavado estándar', 'Recolección y entrega en tu puerta', 'Sin membresía'],
+    incluye: ['Lavado a mano de 1 par: corte, entresuela, suela y agujetas', 'Recogemos y entregamos en tu puerta', 'Pagas solo cuando lo necesitas, sin membresía'],
     cta: 'Elegir Suelto',
   },
   {
     plan: basico,
     etiqueta: '',
     unidad: 'Al mes',
-    incluye: ['3 pares al mes', '1 recolección al mes', '1 par de cortesía el primer mes', `${mxn(basico.extra!)} por par`],
+    incluye: [`${basico.pares} pares lavados a mano cada mes`, '1 visita al mes para recoger y entregar', `Tu primer mes son ${basico.pares + 1} pares (1 de cortesía)`, `Par extra a ${mxn(basico.extra!)}`, 'Cancelas cuando quieras'],
     cta: 'Elegir Básico',
   },
   {
     plan: plus,
     etiqueta: 'Mejor precio por par',
     unidad: 'Al mes',
-    incluye: ['5 pares al mes', '2 recolecciones al mes', '1 par de cortesía el primer mes', `${mxn(plus.extra!)} por par`],
+    incluye: [`${plus.pares} pares lavados a mano cada mes`, '2 visitas al mes, y repartes tus pares como quieras', `Tu primer mes son ${plus.pares + 1} pares (1 de cortesía)`, `Par extra a ${mxn(plus.extra!)}`, 'Cancelas cuando quieras'],
     cta: 'Elegir Plus',
   },
 ];
@@ -143,7 +143,7 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
     <div class="cards">
       {
         tarjetas.map(({ plan: p, etiqueta, unidad, incluye, cta }) => (
-          <article class="card">
+          <article class:list={['card', `card-${p.id}`]}>
             {p.periodo === 'mes' && (
               <p class="card-sticker" aria-label={`${p.pares + 1} pares el primer mes`}>
                 <strong>{p.pares + 1} pares</strong>
