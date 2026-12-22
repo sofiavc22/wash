@@ -339,7 +339,7 @@ select:disabled {
   max-width: var(--max);
   margin: 0 auto;
   padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
-  border-top: 2px solid var(--ink);
+  border-top: 0;
 }
 .section-title {
   font-size: var(--step-3);
@@ -684,7 +684,7 @@ select:disabled {
   max-width: var(--max);
   margin: 0 auto;
   padding: 3rem var(--gutter) 4rem;
-  border-top: 2px solid var(--ink);
+  border-top: 0;
   display: grid;
   gap: 0.75rem;
 }
@@ -1123,7 +1123,7 @@ select:disabled {
 /* Banner final */
 .banner {
   background: var(--glacial);
-  border-block: 2px solid var(--ink);
+  border-block: 0;
   padding: clamp(3.5rem, 9vw, 7rem) var(--gutter);
   display: grid;
   justify-items: center;
