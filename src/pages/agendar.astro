@@ -149,8 +149,11 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
     const multiple = (plan?.recolecciones || 1) > 1;
     const previos = elegidos();
     sabLegend.textContent = multiple ? 'Tus sábados de recolección' : 'Sábado de recolección';
+    const primerMes = plan?.periodo === 'mes' ? (plan.pares ?? 0) + 1 : 0;
     sabHint.textContent = multiple
-      ? 'Elige uno o dos sábados. Si prefieres, la segunda recolección la agendas después.'
+      ? `Este mes puedes mandar ${primerMes} pares en total y repartirlos como quieras. Elige uno o dos sábados; la segunda recolección la puedes agendar después.`
+      : primerMes
+      ? `Este mes puedes mandar ${primerMes} pares en total. Recogemos durante todo el sábado.`
       : 'Recogemos durante todo el sábado.';
     sabBox.innerHTML = '';
     for (const s of disponibles) {
@@ -205,7 +208,10 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
     const lineas = [
       fila(`Plan ${plan.nombre}`, plan.id === 'suelto' ? `${n} ${n === 1 ? 'par' : 'pares'}` : `${plan.pares} pares al mes`),
     ];
-    if (plan.periodo === 'mes') lineas.push(fila('Par de regalo', '1 en tu primer mes'));
+    if (plan.periodo === 'mes') {
+      lineas.push(fila('Par de regalo', '1 en tu primer mes'));
+      lineas.push(fila('Este mes mandas', `${(plan.pares ?? 0) + 1} pares en total`));
+    }
     sabs.forEach((s, i) => {
       const etiqueta = (plan.recolecciones || 1) > 1 ? `Recolección ${i + 1}` : 'Recolección';
       lineas.push(fila(etiqueta, `${corta(s)}, entrega ${corta(entregaDe(s)).toLowerCase()}`));
