@@ -1956,7 +1956,7 @@ body {
 }
 .menu {
   position: sticky;
-  top: 61px;
+  top: 68px;
   z-index: 14;
   display: grid;
   gap: 0.25rem;
@@ -2092,8 +2092,8 @@ body {
   width: auto;
 }
 .topbar .logo {
-  height: 34px;
+  height: 48px;
 }
 .footer .logo {
-  height: 40px;
+  height: 56px;
 }
