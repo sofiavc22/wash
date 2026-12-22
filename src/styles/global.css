@@ -1,15 +1,22 @@
 /* wa$h — paleta de lavandería: azulejo frío, tinta índigo, azul jabón y etiqueta amarilla de tintorería */
 :root {
-  /* Paleta wa$h: Savvy (azul), Funny Weather (rosa), Nylon (casi negro) */
-  --savvy: #144ea0;
-  --savvy-dark: #0f3d7e;
-  --pink: #cf98ae;
+  /* Paleta wa$h: azules Frozen Tides + negros y grises */
+  --deep-blue: #2a4d88;
+  --deep-blue-dark: #213d6c;
+  --glacial: #b1bbc8;
+  --ocean: #7c94b8;
+  --concerto: #d9d9d8;
   --nylon: #131610;
+
+  /* Alias usados en el resto del CSS */
+  --savvy: var(--deep-blue);
+  --savvy-dark: var(--deep-blue-dark);
+  --pink: var(--glacial);
 
   /* Nombres heredados, ahora apuntan a la paleta nueva */
   --navy: var(--savvy);
   --sapphire: var(--savvy-dark);
-  --taupe: #dcdcdc; /* líneas y bordes neutros */
+  --taupe: var(--concerto); /* líneas y bordes */
   --champagne: var(--pink);
   --ivory: #ffffff;
 
@@ -899,7 +906,7 @@ select:disabled {
   padding: 0.7rem 0;
 }
 .marquee-alt {
-  background: var(--tag);
+  background: var(--ocean);
   border-top: 2px solid var(--ink);
 }
 .marquee-track {
@@ -1115,7 +1122,7 @@ select:disabled {
 
 /* Banner final */
 .banner {
-  background: var(--tag);
+  background: var(--ocean);
   border-block: 2px solid var(--ink);
   padding: clamp(3.5rem, 9vw, 7rem) var(--gutter);
   display: grid;
@@ -1370,7 +1377,7 @@ body {
   border: 1.5px solid var(--tag);
 }
 .btn-hero:hover {
-  background: #d9a9bc;
+  background: var(--ocean);
 }
 .btn-hero.btn-outline {
   background: transparent;
