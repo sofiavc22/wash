@@ -10,8 +10,8 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
   <section class="flow elige" aria-labelledby="agendar-title">
     <form id="agenda" class="flow-form" novalidate>
       <div id="paso1">
-        <h1 id="agendar-title" class="elige-title">Tenis limpios, recogidos en tu puerta.</h1>
-        <p class="elige-lede">Un lavado suelto cuesta {mxn(suelto.precio)} por par. Con suscripción pagas desde {mxn(plus.extra)}, y tu primer mes trae un par de cortesía.</p>
+        <h1 id="agendar-title" class="elige-title">Tenis limpios cada mes, sin salir de tu casa.</h1>
+        <p class="elige-lede">Un lavado suelto cuesta {mxn(suelto.precio)}. Con suscripción te sale desde {mxn(plus.extra)} el par, y tu primer mes trae un par de regalo.</p>
 
         <fieldset class="elige-planes">
           <legend class="sr-only">Elige tu plan</legend>
@@ -24,7 +24,7 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
                 <span class="opcion-info">
                   <span class="opcion-nombre">{p.nombre}</span>
                   <span class="opcion-detalle">{p.pares} pares, {mxn(p.precio)} al mes</span>
-                  <span class="opcion-ahorro">Ahorras {mxn(suelto.precio * (p.pares ?? 0) - p.precio)} al mes</span>
+                  <span class="opcion-ahorro">Te ahorras <span class="nowrap">{mxn(suelto.precio * (p.pares ?? 0) - p.precio)} al mes</span></span>
                 </span>
                 <span class="opcion-precio">
                   <span class="opcion-monto">{mxn(Math.round(p.precio / (p.pares ?? 1)))}</span>
@@ -39,8 +39,8 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
           <label class="opcion opcion-suelto">
             <input type="radio" name="plan" value="suelto" />
             <span class="opcion-info">
-              <span class="opcion-nombre-chico">Solo un lavado</span>
-              <span class="opcion-detalle">Sin membresía. Pagas por par cuando agendas.</span>
+              <span class="opcion-nombre-chico">Un lavado y ya</span>
+              <span class="opcion-detalle">Sin compromiso. Pagas solo ese par.</span>
             </span>
             <span class="opcion-precio-chico">{mxn(suelto.precio)} / par</span>
             <span class="opcion-radio" aria-hidden="true" />

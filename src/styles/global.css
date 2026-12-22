@@ -2216,7 +2216,7 @@ body {
   position: absolute;
   top: -0.85rem;
   right: 1.75rem;
-  background: var(--text);
+  background: var(--deep-blue);
   color: #ffffff;
   font-size: 0.7rem;
   font-weight: 800;
@@ -2338,3 +2338,4 @@ body {
   .opcion-monto { font-size: 1.8rem; }
 }
 .elige-cp .cp-result:empty { display: none; }
+.nowrap { white-space: nowrap; }
