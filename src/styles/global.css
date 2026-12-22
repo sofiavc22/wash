@@ -2060,3 +2060,13 @@ body {
 .btn-mono:hover {
   background: var(--deep-blue);
 }
+
+/* Barra superior: en celulares chicos cabe en una sola línea */
+@media (max-width: 400px) {
+  .announce {
+    font-size: 0.72rem;
+    letter-spacing: 0;
+    padding-inline: 0.6rem;
+    gap: 0.35rem 0.55rem;
+  }
+}
