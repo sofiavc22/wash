@@ -51,7 +51,7 @@ export const faqs = [
   },
   {
     q: '¿Cómo cancelo?',
-    a: 'Escríbenos y cancelamos tu suscripción. No se reembolsa el mes en curso y terminamos los lavados que ya tengamos.',
+    a: 'Entra a «Mi suscripción», al pie de la página, con el correo con el que pagaste. Ahí cancelas cuando quieras o cambias tu tarjeta. Tu plan sigue activo hasta que termina el mes que ya pagaste, y terminamos los lavados que tengamos pendientes.',
   },
   {
     q: '¿Dónde recogen?',

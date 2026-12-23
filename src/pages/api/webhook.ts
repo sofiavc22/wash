@@ -1,12 +1,14 @@
 // Recibe los avisos de Stripe y los anota en Google Sheets.
 //  - checkout.session.completed: cliente nuevo + sus recolecciones agendadas.
 //  - invoice.paid (renovación): recolecciones "por agendar" con el link para mandar por WhatsApp.
-//  - customer.subscription.deleted: marca al cliente como cancelado.
+//  - checkout.session.async_payment_succeeded: igual, para pagos que se confirman después (OXXO).
+//  - invoice.payment_failed: marca "pago pendiente".
+//  - customer.subscription.updated / deleted: cambios de plan, cancelaciones programadas y cancelaciones.
 import type { APIRoute } from 'astro';
 import Stripe from 'stripe';
 import { planPorId } from '../../data/config';
 import { entregaDe } from '../../lib/fechas';
-import { env, json } from '../../lib/env';
+import { env, json, planDePrecio } from '../../lib/env';
 import { sheets, COL_CLIENTES, COL_RECOLECCIONES } from '../../lib/sheets';
 import { crearToken } from '../../lib/token';
 
@@ -43,8 +45,13 @@ export const POST: APIRoute = async ({ request }) => {
 
   const hoja = sheets(env);
 
-  if (evento.type === 'checkout.session.completed') {
-    const s = evento.data.object as Stripe.Checkout.Session;
+  /** Anota al cliente nuevo y sus recolecciones, solo cuando el pago ya entró. */
+  async function registrar(sesionId: string) {
+    // Se lee la sesión actual de Stripe (no la copia del aviso) para no usar datos viejos.
+    const s = await stripe.checkout.sessions.retrieve(sesionId);
+    if (s.payment_status !== 'paid' && s.payment_status !== 'no_payment_required') {
+      return json({ ok: true, pendiente: s.payment_status });
+    }
     const m = s.metadata || {};
     const plan = planPorId(m.plan || '');
     if (!plan) return json({ ok: true, ignorado: 'sin plan' });
@@ -71,18 +78,56 @@ export const POST: APIRoute = async ({ request }) => {
       filas.push([s.id, m.nombre, m.whatsapp, plan.nombre, '', '', textoPares(plan.id, true, m.pares || '1'), 'no', 'por agendar', link]);
     }
     await hoja.agregar('Recolecciones', filas);
+    return json({ ok: true });
+  }
+
+  /** Busca al cliente por su suscripción y cambia su estado (y su plan, si se indica). */
+  async function actualizarCliente(subId: string, estado: string, planNombre?: string) {
+    const clientes = await hoja.leer('Clientes');
+    const fila = clientes.find((c) => c.valores[COL_CLIENTES.suscripcion] === subId);
+    // Si el cliente todavía no está anotado, se pide a Stripe que reintente más tarde.
+    if (!fila) return false;
+    if (fila.valores[COL_CLIENTES.estado] !== estado) {
+      await hoja.escribir('Clientes', fila.fila, COL_CLIENTES.estado, estado);
+    }
+    if (planNombre && fila.valores[COL_CLIENTES.plan] !== planNombre) {
+      await hoja.escribir('Clientes', fila.fila, COL_CLIENTES.plan, planNombre);
+    }
+    return true;
+  }
+
+  /** Estado del cliente según la suscripción actual en Stripe. */
+  function estadoDe(sub: Stripe.Subscription) {
+    if (sub.status === 'canceled' || sub.status === 'incomplete_expired') return 'cancelado';
+    if (sub.status === 'past_due' || sub.status === 'unpaid' || sub.status === 'incomplete') return 'pago pendiente';
+    if (sub.cancel_at_period_end || sub.cancel_at) return 'cancela al terminar el mes';
+    return 'activo';
+  }
+
+  const subDe = (inv: any): string =>
+    inv.parent?.subscription_details?.subscription || (typeof inv.subscription === 'string' ? inv.subscription : inv.subscription?.id) || '';
+
+  if (evento.type === 'checkout.session.completed' || evento.type === 'checkout.session.async_payment_succeeded') {
+    return registrar((evento.data.object as Stripe.Checkout.Session).id);
   }
 
   if (evento.type === 'invoice.paid') {
     const inv = evento.data.object as any;
     // Solo renovaciones; el primer cobro ya lo anota checkout.session.completed.
-    if (inv.billing_reason !== 'subscription_cycle') return json({ ok: true });
+    if (inv.billing_reason !== 'subscription_cycle') {
+      // Un pago que regulariza una suscripción con pago pendiente la regresa a activo.
+      const subId = subDe(inv);
+      if (subId) await actualizarCliente(subId, estadoDe(await stripe.subscriptions.retrieve(subId)));
+      return json({ ok: true });
+    }
 
-    const detalles = inv.parent?.subscription_details;
-    const subId: string = detalles?.subscription || inv.subscription || '';
-    let m: Record<string, string> = detalles?.metadata || {};
-    if (!m.plan && subId) m = (await stripe.subscriptions.retrieve(subId)).metadata;
-    const plan = planPorId(m.plan || '');
+    const subId = subDe(inv);
+    let m: Record<string, string> = inv.parent?.subscription_details?.metadata || {};
+    const sub = subId ? await stripe.subscriptions.retrieve(subId) : null;
+    if (sub) m = { ...m, ...sub.metadata };
+    // El plan vigente sale del precio actual de la suscripción (por si lo cambió en el portal).
+    const planId = (sub && planDePrecio(sub.items.data[0]?.price.id || '')) || m.plan || '';
+    const plan = planPorId(planId);
     if (!plan) return json({ ok: true, ignorado: 'sin plan' });
 
     const recolecciones = await hoja.leer('Recolecciones');
@@ -93,13 +138,25 @@ export const POST: APIRoute = async ({ request }) => {
       inv.id, m.nombre, m.whatsapp, plan.nombre, '', '', textoPares(plan.id, false, ''), 'no', 'por agendar', link,
     ]);
     await hoja.agregar('Recolecciones', filas);
+    if (sub) await actualizarCliente(sub.id, estadoDe(sub), plan.nombre);
+    return json({ ok: true });
   }
 
-  if (evento.type === 'customer.subscription.deleted') {
-    const sub = evento.data.object as Stripe.Subscription;
-    const clientes = await hoja.leer('Clientes');
-    const fila = clientes.find((c) => c.valores[COL_CLIENTES.suscripcion] === sub.id);
-    if (fila) await hoja.escribir('Clientes', fila.fila, COL_CLIENTES.estado, 'cancelado');
+  if (evento.type === 'invoice.payment_failed') {
+    const subId = subDe(evento.data.object);
+    if (!subId) return json({ ok: true });
+    const sub = await stripe.subscriptions.retrieve(subId);
+    const ok = await actualizarCliente(sub.id, estadoDe(sub));
+    return ok ? json({ ok: true }) : json({ error: 'Cliente aún no registrado' }, 409);
+  }
+
+  if (evento.type === 'customer.subscription.updated' || evento.type === 'customer.subscription.deleted') {
+    // Se lee la suscripción actual para que un aviso viejo no sobrescriba un cambio más reciente.
+    const sub = await stripe.subscriptions.retrieve((evento.data.object as Stripe.Subscription).id);
+    const planId = planDePrecio(sub.items.data[0]?.price.id || '');
+    const ok = await actualizarCliente(sub.id, estadoDe(sub), planPorId(planId || '')?.nombre);
+    if (!ok && sub.status !== 'incomplete') return json({ error: 'Cliente aún no registrado' }, 409);
+    return json({ ok: true });
   }
 
   return json({ ok: true });

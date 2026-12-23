@@ -29,9 +29,14 @@ Reglas de agenda (en `src/lib/fechas.ts`): recolección en sábado, entrega el j
 2. Copia el ID de cada precio (`price_…`).
 3. En **Desarrolladores > Webhooks**, agrega el endpoint `https://TU-DOMINIO/api/webhook` con estos eventos:
    - `checkout.session.completed`
+   - `checkout.session.async_payment_succeeded`
    - `invoice.paid`
+   - `invoice.payment_failed`
+   - `customer.subscription.updated`
    - `customer.subscription.deleted`
 4. Copia el secreto de firma del webhook (`whsec_…`).
+5. En **Configuración > Billing > Portal de clientes**, activa el portal (cancelar al final del periodo, cambiar tarjeta, ver facturas) y copia el link de inicio de sesión en `STRIPE_PORTAL_URL`.
+6. En **Configuración > Billing > Recuperación de ingresos**, activa Smart Retries, los correos de pago fallido y la actualización automática de tarjetas.
 
 Los pares extra y los materiales especiales se cobran con un link de pago desde el panel de Stripe.
 
@@ -55,6 +60,7 @@ Los pares extra y los materiales especiales se cobran con un link de pago desde 
 | `STRIPE_PRICE_SUELTO` | `price_…` |
 | `STRIPE_PRICE_BASICO` | `price_…` |
 | `STRIPE_PRICE_PLUS` | `price_…` |
+| `STRIPE_PORTAL_URL` | Link de inicio de sesión del portal de clientes (`https://billing.stripe.com/p/login/…`) |
 | `GOOGLE_SERVICE_ACCOUNT_EMAIL` | `client_email` de la llave JSON |
 | `GOOGLE_PRIVATE_KEY` | `private_key` de la llave JSON, completa |
 | `GOOGLE_SHEET_ID` | ID de la hoja |

@@ -139,6 +139,8 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
   const pagar = $<HTMLButtonElement>('f-pagar');
 
   const params = new URLSearchParams(location.search);
+  // Identifica este intento de pago para que un doble clic no cree dos cobros.
+  const intento = crypto.randomUUID();
   const disponibles = sabadosDisponibles(4);
 
   const planActual = () => planes.find((p) => p.id === (form.elements.namedItem('plan') as RadioNodeList).value);
@@ -323,7 +325,7 @@ const mensuales = planes.filter((p) => p.periodo === 'mes');
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(datos),
+        body: JSON.stringify({ ...datos, intento }),
       });
       const r = await res.json();
       if (!res.ok || !r.url) throw new Error(r.error || 'No pudimos abrir el pago.');

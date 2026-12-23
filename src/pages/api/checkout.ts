@@ -1,6 +1,7 @@
 // Crea la sesión de pago en Stripe con el plan, el CP y los sábados elegidos.
 import type { APIRoute } from 'astro';
 import Stripe from 'stripe';
+import { createHash } from 'node:crypto';
 import { cpsCubiertos } from '../../data/cobertura';
 import { planPorId } from '../../data/config';
 import { abierto } from '../../lib/fechas';
@@ -45,6 +46,13 @@ export const POST: APIRoute = async ({ request }) => {
   const metadata = { plan: plan.id, cp, nombre, whatsapp, sabados: sabados.join(','), pares: String(pares) };
   const esSuscripcion = plan.periodo === 'mes';
 
+  // Si el cliente toca dos veces "Pagar" (o se reintenta la petición) con los mismos datos,
+  // Stripe devuelve la misma sesión en vez de crear otra.
+  const intento = String(body.intento || '').slice(0, 64);
+  const llave = intento
+    ? createHash('sha256').update(JSON.stringify([intento, plan.id, price, pares, correo, metadata])).digest('hex')
+    : undefined;
+
   const session = await stripe.checkout.sessions.create({
     mode: esSuscripcion ? 'subscription' : 'payment',
     line_items: [{ price, quantity: pares }],
@@ -54,7 +62,7 @@ export const POST: APIRoute = async ({ request }) => {
     ...(esSuscripcion ? { subscription_data: { metadata } } : { customer_creation: 'always' as const }),
     success_url: `${env.SITE_URL}/gracias?plan=${plan.id}&s=${sabados.join(',')}`,
     cancel_url: `${env.SITE_URL}/agendar?plan=${plan.id}`,
-  });
+  }, llave ? { idempotencyKey: `checkout-${llave}` } : undefined);
 
   return json({ url: session.url });
 };

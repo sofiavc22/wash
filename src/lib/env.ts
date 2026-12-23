@@ -10,6 +10,8 @@ export const env = {
   GOOGLE_PRIVATE_KEY: process.env.GOOGLE_PRIVATE_KEY || import.meta.env.GOOGLE_PRIVATE_KEY,
   GOOGLE_SHEET_ID: process.env.GOOGLE_SHEET_ID || import.meta.env.GOOGLE_SHEET_ID,
   LINK_SECRET: process.env.LINK_SECRET || import.meta.env.LINK_SECRET,
+  // Link de inicio de sesión del portal de clientes de Stripe (Billing > Portal de clientes).
+  STRIPE_PORTAL_URL: process.env.STRIPE_PORTAL_URL || import.meta.env.STRIPE_PORTAL_URL,
 };
 
 export const precioStripe: Record<string, string | undefined> = {
@@ -17,6 +19,10 @@ export const precioStripe: Record<string, string | undefined> = {
   basico: env.STRIPE_PRICE_BASICO,
   plus: env.STRIPE_PRICE_PLUS,
 };
+
+/** Plan de wa$h que corresponde a un precio de Stripe. */
+export const planDePrecio = (priceId: string): string | undefined =>
+  Object.entries(precioStripe).find(([, p]) => p && p === priceId)?.[0];
 
 export const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
