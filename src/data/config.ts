@@ -3,7 +3,7 @@
 
 export const negocio = {
   nombre: 'wa$h',
-  correo: 'hola@wash.mx',
+  correo: 'hola@washlimpiezamx.online',
   relavadoHoras: 48,
   topeDanos: 3500, // MXN por par
 };

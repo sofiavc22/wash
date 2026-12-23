@@ -10,21 +10,25 @@ const suelto = planes.find((p) => p.id === 'suelto')!;
   <article class="page legal">
     <nav class="crumbs" aria-label="Ruta"><a href="/">wa$h</a> / Términos</nav>
     <h1>Términos del servicio</h1>
-    <p class="muted">Última actualización: [FECHA]. Al agendar o suscribirte aceptas estos términos.</p>
+    <p class="muted">Última actualización: 23 de diciembre de 2026. Al agendar o suscribirte en washlimpiezamx.online aceptas estos términos.</p>
 
     <h2>Planes y primer mes</h2>
     <ul>
       <li>{suelto.nombre}: {mxn(suelto.precio)} por par, sin membresía.</li>
       <li>{basico.nombre}: {mxn(basico.precio)} al mes, {basico.pares} pares y {basico.recolecciones} recolección al mes.</li>
       <li>{plus.nombre}: {mxn(plus.precio)} al mes, {plus.pares} pares y {plus.recolecciones} recolecciones al mes.</li>
-      <li>El primer mes de Básico o Plus incluye un par extra gratis en la primera recolección. Es uno por domicilio y solo aplica a lavado estándar.</li>
+      <li>El primer mes de Básico o Plus incluye un par extra de regalo: {basico.pares + 1} pares en total con {basico.nombre} y {plus.pares + 1} con {plus.nombre}. Es uno por domicilio y solo aplica a lavado estándar.</li>
+      <li>En {plus.nombre} puedes agendar tus dos recolecciones al suscribirte o dejar la segunda pendiente y agendarla después con el link que te mandamos.</li>
     </ul>
 
     <h2>Cobro y cancelación</h2>
     <ul>
-      <li>Los cobros se hacen con tarjeta a través de Stripe. El primer mes se cobra al registrarte y la suscripción se renueva cada mes hasta que la canceles.</li>
-      <li>Puedes cancelar en cualquier momento escribiéndonos. No se reembolsa el mes en curso y terminamos los lavados que ya estén en proceso.</li>
-      <li>Si una renovación no se puede cobrar, no se agendan recolecciones hasta que la suscripción esté al corriente.</li>
+      <li>Los cobros se procesan a través de Stripe. Las suscripciones se pagan con tarjeta; el lavado {suelto.nombre} también puede pagarse con los métodos que muestre la página de pago, como OXXO.</li>
+      <li>El primer mes se cobra al registrarte y la suscripción se renueva automáticamente cada mes, en la misma fecha, hasta que la canceles.</li>
+      <li>El cargo puede aparecer en tu estado de cuenta como «WASH TENIS» o con el nombre de nuestro procesador de pagos seguido de «WASH».</li>
+      <li>Puedes cancelar cuando quieras en <a href="/cuenta">Mi suscripción</a>, con el correo con el que pagaste, o escribiéndonos. La cancelación surte efecto al terminar el mes que ya pagaste: no se reembolsa el mes en curso y terminamos los lavados pendientes de ese mes.</li>
+      <li>En <a href="/cuenta">Mi suscripción</a> también puedes cambiar tu tarjeta y consultar tus pagos.</li>
+      <li>Si una renovación no se puede cobrar, Stripe reintentará el cobro y te avisaremos. Mientras la suscripción no esté al corriente no se agendan recolecciones.</li>
     </ul>
 
     <h2>Pares y servicio</h2>
@@ -38,7 +42,8 @@ const suelto = planes.find((p) => p.id === 'suelto')!;
     <ul>
       <li>Recogemos los sábados durante todo el día y entregamos el jueves siguiente.</li>
       <li>Puedes agendar o cambiar tu sábado hasta el jueves anterior a las 11:59 pm (hora de Ciudad de México).</li>
-      <li>Dejas tus tenis en una bolsa en tu puerta. Mientras la bolsa está en tu puerta, antes de la recolección o después de la entrega, la responsabilidad es tuya.</li>
+      <li>Dejas tus tenis en una bolsa en tu puerta o, si vives en privada, en la caseta de seguridad, y ahí mismo te los entregamos.</li>
+      <li>Mientras la bolsa está en tu puerta o en la caseta, antes de la recolección o después de la entrega, la responsabilidad es tuya.</li>
       <li>Fotografiamos cada par al recibirlo. Esas fotos son el registro de su estado.</li>
     </ul>
 
@@ -55,6 +60,6 @@ const suelto = planes.find((p) => p.id === 'suelto')!;
     </ul>
 
     <h2>Contacto</h2>
-    <p>[NOMBRE O RAZÓN SOCIAL], [DOMICILIO]. Correo: <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a>.</p>
+    <p>wa$h, [NOMBRE O RAZÓN SOCIAL], [DOMICILIO]. Sitio: washlimpiezamx.online. Correo: <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a>.</p>
   </article>
 </Base>
