@@ -2,6 +2,6 @@ import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 
 export default defineConfig({
-  site: 'https://wash.mx',
+  site: 'https://washlimpiezamx.online',
   adapter: vercel(),
 });
