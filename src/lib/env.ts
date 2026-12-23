@@ -12,6 +12,8 @@ export const env = {
   LINK_SECRET: process.env.LINK_SECRET || import.meta.env.LINK_SECRET,
   // Link de inicio de sesión del portal de clientes de Stripe (Billing > Portal de clientes).
   STRIPE_PORTAL_URL: process.env.STRIPE_PORTAL_URL || import.meta.env.STRIPE_PORTAL_URL,
+  // Clave de Resend para el correo de bienvenida. Sin ella, no se manda correo.
+  RESEND_API_KEY: process.env.RESEND_API_KEY || import.meta.env.RESEND_API_KEY,
 };
 
 export const precioStripe: Record<string, string | undefined> = {

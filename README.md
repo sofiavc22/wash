@@ -61,6 +61,7 @@ Los pares extra y los materiales especiales se cobran con un link de pago desde 
 | `STRIPE_PRICE_BASICO` | `price_…` |
 | `STRIPE_PRICE_PLUS` | `price_…` |
 | `STRIPE_PORTAL_URL` | Link de inicio de sesión del portal de clientes (`https://billing.stripe.com/p/login/…`) |
+| `RESEND_API_KEY` | Clave de Resend (`re_…`) para el correo de bienvenida. Verifica el dominio en Resend antes. |
 | `GOOGLE_SERVICE_ACCOUNT_EMAIL` | `client_email` de la llave JSON |
 | `GOOGLE_PRIVATE_KEY` | `private_key` de la llave JSON, completa |
 | `GOOGLE_SHEET_ID` | ID de la hoja |

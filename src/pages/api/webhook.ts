@@ -11,6 +11,7 @@ import { entregaDe } from '../../lib/fechas';
 import { env, json, planDePrecio } from '../../lib/env';
 import { sheets, COL_CLIENTES, COL_RECOLECCIONES } from '../../lib/sheets';
 import { crearToken } from '../../lib/token';
+import { correoBienvenida, enviarCorreo } from '../../lib/correo';
 
 export const prerender = false;
 
@@ -56,6 +57,28 @@ export const POST: APIRoute = async ({ request }) => {
     const plan = planPorId(m.plan || '');
     if (!plan) return json({ ok: true, ignorado: 'sin plan' });
 
+    const sabados = (m.sabados || '').split(',').filter(Boolean);
+    const total = Math.max(sabados.length, plan.recolecciones);
+    const link = linkAgendar(s.id, plan.id, total);
+
+    // Correo de bienvenida. Va antes de la hoja para que llegue aunque Google falle;
+    // la llave de idempotencia evita que se mande dos veces si Stripe reenvía el aviso.
+    if (sabados.length) {
+      try {
+        const correo = correoBienvenida({
+          nombre: m.nombre || '',
+          planId: plan.id,
+          sabados,
+          pares: Number(m.pares) || 1,
+          linkAgendar: link,
+          siteUrl: env.SITE_URL,
+        });
+        await enviarCorreo(env.RESEND_API_KEY, s.customer_details?.email || s.customer_email || '', correo, `bienvenida-${s.id}`);
+      } catch (e) {
+        console.error('No se pudo mandar el correo de bienvenida', s.id, e);
+      }
+    }
+
     // Stripe puede reenviar el aviso: si ya está anotado, no se duplica.
     const recolecciones = await hoja.leer('Recolecciones');
     if (recolecciones.some((r) => r.valores[COL_RECOLECCIONES.ref] === s.id)) return json({ ok: true, duplicado: true });
@@ -67,9 +90,6 @@ export const POST: APIRoute = async ({ request }) => {
       plan.nombre, cliente, suscripcion, 'activo', plan.id === 'suelto' ? 'no aplica' : 'sí (primer mes)',
     ]]);
 
-    const sabados = (m.sabados || '').split(',').filter(Boolean);
-    const total = Math.max(sabados.length, plan.recolecciones);
-    const link = linkAgendar(s.id, plan.id, total);
     const filas = sabados.map((sab) => [
       s.id, m.nombre, m.whatsapp, plan.nombre, sab, entregaDe(sab), textoPares(plan.id, true, m.pares || '1'), 'no', 'agendada', link,
     ]);
