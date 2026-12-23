@@ -35,7 +35,7 @@ export const faqs = [
   },
   {
     q: '¿Cómo funciona la recolección?',
-    a: 'Recogemos los sábados durante todo el día. El viernes antes te pedimos por WhatsApp tu dirección o ubicación. El sábado dejas tus tenis en una bolsa en tu puerta o, si vives en privada, en la caseta de seguridad.',
+    a: 'Recogemos los sábados durante todo el día. El viernes antes te escribimos por WhatsApp para que prepares tus pares y nos compartas tu dirección. El sábado pasamos por ellos en la caseta, en tu puerta o con quien esté en casa, como nos digas.',
   },
   {
     q: '¿Cuánto tardan?',
@@ -59,6 +59,6 @@ export const faqs = [
   },
   {
     q: '¿Tengo que estar en casa?',
-    a: 'No. Dejas la bolsa en tu puerta o en la caseta de seguridad el sábado y el jueves te la regresamos ahí mismo, con foto por WhatsApp en los dos momentos.',
+    a: 'No. Puedes dejar tus tenis en tu puerta o en la caseta, o encargárselos a alguien de casa. El jueves te los regresamos en el mismo lugar y te avisamos con foto por WhatsApp en los dos momentos.',
   },
 ];
