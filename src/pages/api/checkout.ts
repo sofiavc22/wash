@@ -59,7 +59,13 @@ export const POST: APIRoute = async ({ request }) => {
     customer_email: correo,
     locale: 'es-419',
     metadata,
-    ...(esSuscripcion ? { subscription_data: { metadata } } : { customer_creation: 'always' as const }),
+    ...(esSuscripcion
+      ? { subscription_data: { metadata } }
+      : {
+          customer_creation: 'always' as const,
+          // Para que el cliente reconozca el cargo en su estado de cuenta.
+          payment_intent_data: { statement_descriptor_suffix: 'WASH', metadata },
+        }),
     success_url: `${env.SITE_URL}/gracias?plan=${plan.id}&s=${sabados.join(',')}`,
     cancel_url: `${env.SITE_URL}/agendar?plan=${plan.id}`,
   }, llave ? { idempotencyKey: `checkout-${llave}` } : undefined);
