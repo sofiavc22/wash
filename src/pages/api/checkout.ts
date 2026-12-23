@@ -4,7 +4,7 @@ import Stripe from 'stripe';
 import { createHash } from 'node:crypto';
 import { cpsCubiertos } from '../../data/cobertura';
 import { planPorId } from '../../data/config';
-import { abierto } from '../../lib/fechas';
+import { abierto, fechaLarga } from '../../lib/fechas';
 import { env, json, precioStripe } from '../../lib/env';
 
 export const prerender = false;
@@ -53,11 +53,37 @@ export const POST: APIRoute = async ({ request }) => {
     ? createHash('sha256').update(JSON.stringify([intento, plan.id, price, pares, correo, metadata])).digest('hex')
     : undefined;
 
+  // Textos que se ven en la página de pago de Stripe.
+  const fechas = sabados.map((sab, i) =>
+    plan.recolecciones > 1 ? `${i + 1}ª recolección: ${fechaLarga(sab)}` : `Recolección: ${fechaLarga(sab)}`,
+  );
+  if (esSuscripcion && sabados.length < plan.recolecciones) fechas.push('2ª recolección: la agendas después');
+  const textoSubmit = esSuscripcion
+    ? `🎁 Tu primer mes incluye un par de regalo: ${(plan.pares ?? 0) + 1} pares en total. ${fechas.join('. ')}.`
+    : `${pares} ${pares === 1 ? 'par' : 'pares'} lavados a mano. ${fechas.join('. ')}.`;
+  const textoDespues = esSuscripcion
+    ? 'Cancela cuando quieras desde «Mi suscripción» en washlimpiezamx.online. En tu estado de cuenta aparecerá como WASH TENIS.'
+    : 'En tu estado de cuenta verás la palabra WASH en este cargo.';
+
   const session = await stripe.checkout.sessions.create({
     mode: esSuscripcion ? 'subscription' : 'payment',
     line_items: [{ price, quantity: pares }],
     customer_email: correo,
     locale: 'es-419',
+    // Apariencia de wa$h solo para estos pagos (no cambia la cuenta de Stripe).
+    branding_settings: {
+      display_name: 'wa$h',
+      logo: { type: 'url', url: `${env.SITE_URL}/logo-correo.png` },
+      icon: { type: 'url', url: `${env.SITE_URL}/icono-pago.png` },
+      background_color: '#f9f9f9',
+      button_color: '#0036f2',
+      font_family: 'inter',
+      border_style: 'rounded',
+    },
+    custom_text: {
+      submit: { message: textoSubmit },
+      after_submit: { message: textoDespues },
+    },
     metadata,
     ...(esSuscripcion
       ? { subscription_data: { metadata } }
