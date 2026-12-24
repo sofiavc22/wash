@@ -84,7 +84,7 @@ export function correoBienvenida(d: DatosBienvenida) {
     paso(
       '02',
       cap(larga(primero)),
-      'Pasamos por tus tenis en la caseta, en tu puerta o con quien esté en casa, como nos digas, y listo, sin que tengas que esperarnos.',
+      'Pasamos por tus pares en la caseta, en tu puerta o con quien esté en casa, como nos digas, y listo, sin que tengas que esperarnos.',
     ),
     paso('03', cap(larga(entregaDe(primero))), 'Te los regresamos como nuevos en el mismo lugar y te avisamos con foto.'),
   ].join('');
@@ -117,7 +117,7 @@ export function correoBienvenida(d: DatosBienvenida) {
           </div>
         </td></tr>
         <tr><td style="background:${FONDO};padding:14px 16px;text-align:center;font-size:12px;color:${SUAVE};">
-          wa$h · Lavado de tenis a domicilio en Atizapán, Cuautitlán Izcalli y Coacalco
+          wa$h · Lavado de tenis y zapatos a domicilio en Atizapán, Cuautitlán Izcalli y Coacalco
         </td></tr>
       </table>
     </td></tr>
@@ -138,7 +138,7 @@ export function correoBienvenida(d: DatosBienvenida) {
     '',
     'Próximos pasos',
     `01 · ${cap(larga(diaAntes(primero)))}: te escribimos por WhatsApp para que prepares tus pares y nos compartas tu dirección.`,
-    `02 · ${cap(larga(primero))}: pasamos por tus tenis en la caseta, en tu puerta o con quien esté en casa, como nos digas.`,
+    `02 · ${cap(larga(primero))}: pasamos por tus pares en la caseta, en tu puerta o con quien esté en casa, como nos digas.`,
     `03 · ${cap(larga(entregaDe(primero)))}: te los regresamos como nuevos en el mismo lugar y te avisamos con foto.`,
     '',
     `Cambiar mi fecha (hasta el jueves anterior a las 11:59 pm): ${d.linkAgendar}`,

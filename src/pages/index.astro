@@ -18,21 +18,21 @@ const tarjetas = [
     plan: planes.find((p) => p.id === 'suelto')!,
     etiqueta: '',
     unidad: 'Por par',
-    incluye: ['Lavado a mano de 1 par: corte, entresuela, suela y agujetas', 'Recogemos y entregamos en tu puerta', 'Pagas solo cuando lo necesitas, sin membresía'],
+    incluye: ['Lavado a mano de 1 par de tenis o zapatos', 'Recogemos y entregamos en tu puerta', 'Pagas solo cuando lo necesitas, sin membresía'],
     cta: 'Elegir Suelto',
   },
   {
     plan: basico,
     etiqueta: '',
     unidad: 'Al mes',
-    incluye: [`${basico.pares} pares lavados a mano cada mes`, '1 recolección al mes', `Tu primer mes son ${basico.pares + 1} pares (1 de cortesía)`, `Par extra a ${mxn(basico.extra!)}`, 'Cancelas cuando quieras'],
+    incluye: [`${basico.pares} pares de tenis o zapatos al mes, lavados a mano`, '1 recolección al mes', `Tu primer mes son ${basico.pares + 1} pares (1 de cortesía)`, `Par extra a ${mxn(basico.extra!)}`, 'Cancelas cuando quieras'],
     cta: 'Elegir Básico',
   },
   {
     plan: plus,
     etiqueta: 'Mejor precio por par',
     unidad: 'Al mes',
-    incluye: [`${plus.pares} pares lavados a mano cada mes`, '2 recolecciones al mes, y repartes tus pares como quieras', `Tu primer mes son ${plus.pares + 1} pares (1 de cortesía)`, `Par extra a ${mxn(plus.extra!)}`, 'Cancelas cuando quieras'],
+    incluye: [`${plus.pares} pares de tenis o zapatos al mes, lavados a mano`, '2 recolecciones al mes, y repartes tus pares como quieras', `Tu primer mes son ${plus.pares + 1} pares (1 de cortesía)`, `Par extra a ${mxn(plus.extra!)}`, 'Cancelas cuando quieras'],
     cta: 'Elegir Plus',
   },
 ];
@@ -41,7 +41,7 @@ const banda1 = ['Tenis sucios', 'Tenis limpios', 'Sábado recogemos', 'Jueves en
 const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'Valle Escondido', 'Lago Esmeralda'];
 ---
 
-<Base title="wa$h | Lavado de tenis a domicilio en Atizapán, Cuautitlán Izcalli y Coacalco">
+<Base title="wa$h | Lavado de tenis y zapatos a domicilio en Atizapán, Cuautitlán Izcalli y Coacalco">
   <!-- 1. Hero -->
   <section class="hero hero-video" aria-labelledby="hero-title">
     <video class="hero-bg" id="hero-bg" autoplay muted loop playsinline preload="auto" poster="/hero-poster.jpg?v=5" aria-hidden="true">
@@ -81,7 +81,7 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
     <div class="ba-copy">
       <h2 id="ba-title" class="ba-title">Ya no hay excusa para traer los tenis sucios.</h2>
       <p class="ba-lede">
-        wa$h es tu servicio mensual de lavado de tenis. Pasamos por ellos a tu casa, lavamos cada par a mano con
+        wa$h es tu servicio mensual de lavado de tenis y zapatos. Pasamos por ellos a tu casa, lavamos cada par a mano con
         productos de la más alta calidad, incluidos gamuza y zapatos como Birkenstock, y te los regresamos limpios hasta
         tu puerta. Tú solo eliges tu plan.
       </p>
@@ -154,7 +154,7 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
   <section class="precios-dark" id="precios" aria-labelledby="precios-title">
     <div class="precios-inner">
     <h2 id="precios-title" class="precios-title">Elige tu plan.</h2>
-    <p class="precios-lede">Desde un par suelto hasta todos tus tenis del mes. Las suscripciones empiezan con un par de cortesía.</p>
+    <p class="precios-lede">Desde un par suelto hasta todos tus tenis y zapatos del mes. Las suscripciones empiezan con un par de cortesía.</p>
     <div class="cards">
       {
         tarjetas.map(({ plan: p, etiqueta, unidad, incluye, cta }) => (
