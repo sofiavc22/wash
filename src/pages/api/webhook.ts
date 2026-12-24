@@ -25,7 +25,7 @@ function textoPares(planId: string, primerMes: boolean, pares: string) {
   const plan = planPorId(planId);
   if (!plan || plan.id === 'suelto') return pares;
   const total = plan.pares + (primerMes ? 1 : 0);
-  const gratis = primerMes ? ' (incluye 1 gratis)' : '';
+  const gratis = primerMes ? ' (incluye 1 de regalo)' : '';
   return plan.recolecciones > 1 ? `${total} entre las ${plan.recolecciones} recolecciones${gratis}` : `${total}${gratis}`;
 }
 

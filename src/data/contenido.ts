@@ -42,7 +42,7 @@ export const faqs = [
     a: 'Recogemos el sábado y te los regresamos el jueves siguiente en tu puerta o en la caseta.',
   },
   {
-    q: '¿Cómo funciona el par gratis?',
+    q: '¿Cómo funciona el par de regalo?',
     a: 'Al suscribirte a Básico o Plus, tu primera recolección incluye un par extra sin costo. Es uno por domicilio.',
   },
   {

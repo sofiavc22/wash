@@ -25,20 +25,20 @@ const tarjetas = [
     plan: basico,
     etiqueta: '',
     unidad: 'Al mes',
-    incluye: [`${basico.pares} pares de tenis o zapatos al mes, lavados a mano`, '1 recolección al mes', `Tu primer mes son ${basico.pares + 1} pares (1 de cortesía)`, `Par extra a ${mxn(basico.extra!)}`, 'Cancelas cuando quieras'],
+    incluye: [`${basico.pares} pares de tenis o zapatos al mes, lavados a mano`, '1 recolección al mes', `Tu primer mes son ${basico.pares + 1} pares (1 de regalo)`, `Par extra a ${mxn(basico.extra!)}`, 'Cancelas cuando quieras'],
     cta: 'Elegir Básico',
   },
   {
     plan: plus,
     etiqueta: 'Mejor precio por par',
     unidad: 'Al mes',
-    incluye: [`${plus.pares} pares de tenis o zapatos al mes, lavados a mano`, '2 recolecciones al mes, y repartes tus pares como quieras', `Tu primer mes son ${plus.pares + 1} pares (1 de cortesía)`, `Par extra a ${mxn(plus.extra!)}`, 'Cancelas cuando quieras'],
+    incluye: [`${plus.pares} pares de tenis o zapatos al mes, lavados a mano`, '2 recolecciones al mes, y repartes tus pares como quieras', `Tu primer mes son ${plus.pares + 1} pares (1 de regalo)`, `Par extra a ${mxn(plus.extra!)}`, 'Cancelas cuando quieras'],
     cta: 'Elegir Plus',
   },
 ];
 
-const banda1 = ['Tenis sucios', 'Tenis limpios', 'Sábado recogemos', 'Jueves entregamos'];
-const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'Valle Escondido', 'Lago Esmeralda'];
+const banda1 = ['Tenis sucios', 'Tenis limpios', 'Recogemos en tu puerta', 'Lavado a mano'];
+const banda2 = ['Atizapán', 'Cuautitlán Izcalli', 'Coacalco', 'Zona Esmeralda', 'Bosques del Lago', 'Condado de Sayavedra'];
 ---
 
 <Base title="wa$h | Lavado de tenis y zapatos a domicilio en Atizapán, Cuautitlán Izcalli y Coacalco">
@@ -54,7 +54,7 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
         <h1 id="hero-title">Tenis limpios sin salir de tu casa.</h1>
         <p class="lede">
           Recogemos en tu puerta, los lavamos a mano y te los regresamos limpios. Planes desde{' '}
-          {mxn(basico.precio)} al mes, y tu primer mes trae un par extra gratis.
+          {mxn(basico.precio)} al mes, y tu primer mes trae un par de regalo.
         </p>
         <div class="hero-actions">
           <a class="btn btn-hero" href="/agendar">Revisar mi CP</a>
@@ -88,7 +88,7 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
       <dl class="stats">
         <div><dt>A mano</dt><dd>Cada par</dd></div>
         <div><dt>{mxn(plus.extra!)}</dt><dd>Por par en Plus</dd></div>
-        <div><dt>1 par</dt><dd>De cortesía</dd></div>
+        <div><dt>1 par</dt><dd>De regalo</dd></div>
       </dl>
     </div>
     <div class="ba-compare" id="ba">
@@ -154,7 +154,7 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
   <section class="precios-dark" id="precios" aria-labelledby="precios-title">
     <div class="precios-inner">
     <h2 id="precios-title" class="precios-title">Elige tu plan.</h2>
-    <p class="precios-lede">Desde un par suelto hasta todos tus tenis y zapatos del mes. Las suscripciones empiezan con un par de cortesía.</p>
+    <p class="precios-lede">Desde un par suelto hasta todos tus tenis y zapatos del mes. Las suscripciones empiezan con un par de regalo.</p>
     <div class="cards">
       {
         tarjetas.map(({ plan: p, etiqueta, unidad, incluye, cta }) => (
@@ -210,8 +210,8 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
   <!-- 8. Primer mes -->
   <section class="section first" aria-labelledby="first-title">
     <div>
-      <h2 id="first-title" class="section-title">Tu primer mes trae un par extra gratis.</h2>
-      <a class="btn" href="/agendar?plan=basico">Obtén tu par gratis</a>
+      <h2 id="first-title" class="section-title">Tu primer mes trae un par de regalo.</h2>
+      <a class="btn" href="/agendar?plan=basico">Obtén tu par de regalo</a>
     </div>
     <div>
       <ol class="first-steps">
@@ -228,7 +228,7 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
 
   <!-- Barra fija en celular -->
   <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
-    <a class="btn btn-hero" href="/agendar" tabindex="-1">Revisar mi CP <span aria-hidden="true">&rarr;</span></a>
+    <a class="btn btn-hero" href="/agendar" tabindex="-1">Revisar mi CP</a>
   </div>
 
   <!-- 9. Banner final -->
