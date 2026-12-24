@@ -17,7 +17,7 @@ const suelto = planes.find((p) => p.id === 'suelto')!;
       <li>{suelto.nombre}: {mxn(suelto.precio)} por par, sin membresía.</li>
       <li>{basico.nombre}: {mxn(basico.precio)} al mes, {basico.pares} pares y {basico.recolecciones} recolección al mes.</li>
       <li>{plus.nombre}: {mxn(plus.precio)} al mes, {plus.pares} pares y {plus.recolecciones} recolecciones al mes.</li>
-      <li>El primer mes de Básico o Plus incluye un par extra de regalo: {basico.pares + 1} pares en total con {basico.nombre} y {plus.pares + 1} con {plus.nombre}. Es uno por domicilio y solo aplica a lavado estándar.</li>
+      <li>El primer mes de Básico o Plus incluye un par extra de regalo: {basico.pares + 1} pares en total con {basico.nombre} y {plus.pares + 1} con {plus.nombre}. Es uno por domicilio.</li>
       <li>En {plus.nombre} puedes agendar tus dos recolecciones al suscribirte o dejar la segunda pendiente y agendarla después con el link que te mandamos.</li>
     </ul>
 
@@ -35,7 +35,9 @@ const suelto = planes.find((p) => p.id === 'suelto')!;
     <ul>
       <li>Los pares del mes que no uses se guardan un mes; después se pierden.</li>
       <li>Par extra: {mxn(basico.extra!)} en {basico.nombre} y {mxn(plus.extra!)} en {plus.nombre}.</li>
-      <li>El lavado estándar es para tenis de piel, malla y lona. Gamuza, nobuk y otros materiales especiales se cotizan aparte y se lavan solo con tu aprobación.</li>
+      <li>Lavamos tenis y zapatos de piel, gamuza, nobuk, malla y lona, incluidos sandalias y zuecos tipo Birkenstock, mocasines, botas y botines, zapatos de vestir, alpargatas y tacones. La gamuza y el nobuk no tienen costo extra.</li>
+      <li>Cada par de botas o botines cuenta como 2 pares de tu plan.</li>
+      <li>No lavamos charol, piel exótica ni zapatos muy dañados o rotos. Si recibimos alguno, te lo regresamos sin lavar y no se descuenta de tu plan.</li>
     </ul>
 
     <h2>Recolección y entrega</h2>

@@ -82,7 +82,8 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
       <h2 id="ba-title" class="ba-title">Ya no hay excusa para traer los tenis sucios.</h2>
       <p class="ba-lede">
         wa$h es tu servicio mensual de lavado de tenis. Pasamos por ellos a tu casa, lavamos cada par a mano con
-        productos de la más alta calidad y te los regresamos limpios hasta tu puerta. Tú solo eliges tu plan.
+        productos de la más alta calidad, incluidos gamuza y zapatos como Birkenstock, y te los regresamos limpios hasta
+        tu puerta. Tú solo eliges tu plan.
       </p>
       <dl class="stats">
         <div><dt>A mano</dt><dd>Cada par</dd></div>
@@ -139,13 +140,13 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
   <section class="section split" id="incluye" aria-labelledby="incluye-title">
     <div>
       <h2 id="incluye-title" class="section-title">Limpios hasta las agujetas.</h2>
-      <p class="muted">Para tenis de uso diario en piel, malla y lona.</p>
+      <p class="muted">Para tenis y zapatos de piel, gamuza, nobuk, malla y lona.</p>
     </div>
     <div>
       <dl class="includes">
         {incluye.map((i) => (<div><dt>{i.t}</dt><dd>{i.d}</dd></div>))}
       </dl>
-      <p class="note">Gamuza, nobuk y otros materiales especiales se cotizan aparte antes de lavarlos.</p>
+      <p class="note">Gamuza y nobuk incluidos, sin costo extra. También lavamos zapatos como Birkenstock, mocasines y botas (las botas cuentan como 2 pares).</p>
     </div>
   </section>
 
@@ -199,7 +200,6 @@ const banda2 = ['Zona Esmeralda', 'Condado de Sayavedra', 'Bosques del Lago', 'V
         <ul class="extras">
           <li><span class="extra-name">Par extra en Básico</span><span class="extra-price">{mxn(basico.extra!)}</span></li>
           <li><span class="extra-name">Par extra en Plus</span><span class="extra-price">{mxn(plus.extra!)}</span></li>
-          <li><span class="extra-name">Materiales especiales</span><span class="extra-price">Cotización</span></li>
         </ul>
         <p class="muted small">Los pares extra se suman a cualquier recolección del mes.</p>
       </div>

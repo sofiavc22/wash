@@ -18,12 +18,12 @@ export const garantias = [
 
 export const faqs = [
   {
-    q: '¿Qué tenis lavan?',
-    a: 'Tenis de uso diario en piel, malla y lona. El lavado cubre corte, entresuela, suela y agujetas.',
+    q: '¿Qué tenis y zapatos lavan?',
+    a: 'Tenis y zapatos de uso diario en piel, gamuza, nobuk, malla y lona. También sandalias y zuecos tipo Birkenstock, mocasines, botas y botines, zapatos de vestir, alpargatas y tacones. Las botas y botines cuentan como 2 pares. No lavamos charol, piel exótica ni zapatos muy dañados o rotos.',
   },
   {
-    q: '¿Lavan gamuza u otros materiales especiales?',
-    a: 'Sí, pero se cotizan aparte. Gamuza, nobuk y materiales similares necesitan otro proceso; te mandamos el precio antes de lavarlos.',
+    q: '¿Lavan gamuza y nobuk?',
+    a: 'Sí, y van incluidos en tu plan sin costo extra. Los lavamos a mano con productos especiales para cada material.',
   },
   {
     q: '¿Qué pasa si se daña un par?',
@@ -43,7 +43,7 @@ export const faqs = [
   },
   {
     q: '¿Cómo funciona el par gratis?',
-    a: 'Al suscribirte a Básico o Plus, tu primera recolección incluye un par extra sin costo. Es uno por domicilio y no aplica a materiales especiales.',
+    a: 'Al suscribirte a Básico o Plus, tu primera recolección incluye un par extra sin costo. Es uno por domicilio.',
   },
   {
     q: '¿Cómo se cobra?',
