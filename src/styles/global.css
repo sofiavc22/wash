@@ -2526,15 +2526,3 @@ body {
 .paso2 .hint.center {
   margin-top: 0.75rem;
 }
-
-/* Hero en celular: botones apilados a lo ancho para que quepa "Quiero mi par de regalo" */
-@media (max-width: 520px) {
-  .hero-video .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-    flex-wrap: nowrap;
-  }
-  .hero-video .hero-actions .btn-hero {
-    width: 100%;
-  }
-}
