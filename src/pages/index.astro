@@ -126,7 +126,7 @@ const banda2 = ['Atizapán', 'Cuautitlán Izcalli', 'Coacalco', 'Zona Esmeralda'
   </section>
 
   <!-- Misión con video -->
-  <section class="mision" aria-labelledby="mision-title">
+  <section class="mision" aria-labelledby="mision-title" data-oscuro>
     <video class="mision-bg" autoplay muted loop playsinline preload="auto" poster="/mision-poster.jpg" aria-hidden="true" data-autoplay>
       <source src="/mision.mp4" type="video/mp4" />
     </video>
@@ -151,7 +151,7 @@ const banda2 = ['Atizapán', 'Cuautitlán Izcalli', 'Coacalco', 'Zona Esmeralda'
   </section>
 
   <!-- 7. Precios -->
-  <section class="precios-dark" id="precios" aria-labelledby="precios-title">
+  <section class="precios-dark" id="precios" aria-labelledby="precios-title" data-oscuro>
     <div class="precios-inner">
     <h2 id="precios-title" class="precios-title">Elige tu plan.</h2>
     <p class="precios-lede">Desde un par suelto hasta todos tus tenis y zapatos del mes. Las suscripciones empiezan con un par de regalo.</p>
@@ -287,6 +287,28 @@ const banda2 = ['Atizapán', 'Cuautitlán Izcalli', 'Coacalco', 'Zona Esmeralda'
   };
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; pintarBarra(); }).observe(heroEl);
   new IntersectionObserver(([e]) => { pieVisible = e.isIntersecting; pintarBarra(); }).observe(pie);
+
+  // El botón cambia a blanco sobre secciones oscuras y a negro sobre secciones claras.
+  const oscuras = [...document.querySelectorAll<HTMLElement>('[data-oscuro]')];
+  let pendiente = false;
+  const tono = () => {
+    pendiente = false;
+    const y = window.innerHeight - barra.offsetHeight / 2;
+    const sobreOscuro = oscuras.some((s) => {
+      const r = s.getBoundingClientRect();
+      return r.top <= y && r.bottom >= y;
+    });
+    barra.classList.toggle('is-oscuro', sobreOscuro);
+  };
+  const pedirTono = () => {
+    if (!pendiente) {
+      pendiente = true;
+      requestAnimationFrame(tono);
+    }
+  };
+  window.addEventListener('scroll', pedirTono, { passive: true });
+  window.addEventListener('resize', pedirTono);
+  tono();
 
   // Comparador antes/después: arrastrar con el dedo o el mouse en cualquier parte de la imagen.
   const range = document.getElementById('ba-range') as HTMLInputElement;

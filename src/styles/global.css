@@ -1519,8 +1519,8 @@ body {
   bottom: 0;
   z-index: 20;
   padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
-  background: #ffffff;
-  border-top: 1px solid var(--concerto);
+  background: transparent;
+  pointer-events: none;
   transform: translateY(110%);
   transition: transform 0.25s ease;
 }
@@ -1530,9 +1530,16 @@ body {
 .sticky-cta .btn-hero {
   width: 100%;
   min-height: 52px;
-  background: var(--text);
-  border-color: var(--text);
+  pointer-events: auto;
+  background: #131610;
+  border-color: #131610;
   color: #ffffff;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.sticky-cta.is-oscuro .btn-hero {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #131610;
 }
 @media (min-width: 761px) {
   .sticky-cta {
